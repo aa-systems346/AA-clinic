@@ -19,17 +19,16 @@
      ================================================================ -->
 <script>
 window.LINKS = {
-  setup:    "https://github.com/aa-systems346/AA-clinic/releases/latest/download/AA-Clinic-Setup.exe",
-  server:   "https://github.com/aa-systems346/AA-clinic/releases/latest/download/AA-Clinic-Server.zip",
+  setup:    "https://github.com/aa-systems346/AA-clinic/releases/download/v1.0.0/AA.Clinic.Setup.1.0.0.exe",
   guide:    "user-guide.html",
   facebook: "https://www.facebook.com/share/1FNBX4NZNc/?mibextid=wwXIfr",
   whatsapp: "https://wa.me/201153339959",
-  version:  "1.0.0"   // رقم الإصدار المعروض في الصفحة
+  version:  "1.0.0"
 };
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="logo.png">
+<link rel="icon" href="Logo.png">
 <title>AA Clinic | نظام إدارة العيادات</title>
 <meta name="description" content="AA Clinic: برنامج لإدارة العيادة يعمل على جهازك. حجوزات، ملفات مرضى، فواتير، ونسخ احتياطي.">
 <!-- الخط (Cairo) من Google Fonts: لا تعدّل السطرين الجايين -->
@@ -414,13 +413,17 @@ html[data-theme="light"]{background:#f8fafc}
 html[data-theme="dark"]{background:#1c1917}
 body{position:relative;overflow-x:hidden}
 body::before,body::after{content:"";position:fixed;z-index:-1;width:34rem;height:34rem;border-radius:50%;filter:blur(90px);opacity:.3;pointer-events:none}
-body::before{background:#a5b4fc;top:-10rem;inset-inline-start:-8rem}
-body::after{background:#5eead4;bottom:-12rem;inset-inline-end:-8rem}
+body::before{background:#a9c8e9;top:-10rem;inset-inline-start:-8rem}
+body::after{background:#a0d9ec;bottom:-12rem;inset-inline-end:-8rem}
 [data-theme="dark"] body::before,[data-theme="dark"] body::after{opacity:.18}
 .nav{display:flex;justify-content:space-between;align-items:center;padding:var(--sp-4) 0}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
+.brand{display:inline-flex;direction:ltr;align-items:center;gap:.5rem;text-decoration:none}
 .brand img{height:44px;width:auto;max-width:160px;object-fit:contain}
-.logo{font-size:var(--fs-2xl);font-weight:800;background:linear-gradient(to left,var(--brand-600),var(--accent-500));-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo{font-size:var(--fs-2xl);font-weight:800;color:#171717;direction:ltr}
+
+[data-theme="dark"] .logo{color:#fafafa}
+#theme{width:44px;height:44px;display:inline-grid;place-items:center;padding:0;font:1.45rem/1 "Segoe UI Symbol",sans-serif}
+@media(max-width:480px){.brand{gap:.3rem}.brand img{height:32px}.logo{font-size:1.1rem}.nav .row{gap:.25rem!important}}
 .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--sp-8);align-items:center;padding:var(--sp-8) 0 4rem}
 .hero h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:800;line-height:1.4;margin-bottom:var(--sp-4)}
 .hero p{color:var(--text-muted);font-size:var(--fs-lg);line-height:1.9;margin-bottom:var(--sp-6);max-width:32em}
@@ -438,6 +441,7 @@ summary{cursor:pointer;font-weight:600}
 details p{color:var(--text-muted);margin-top:var(--sp-2);font-size:var(--fs-sm);line-height:1.9}
 footer{text-align:center;padding:var(--sp-8) 0;color:var(--text-muted);font-size:var(--fs-sm)}
 footer a{color:var(--brand-600);font-weight:600}
+.btn[aria-disabled="true"]{cursor:default;opacity:.72;box-shadow:none;transform:none}
 @media(max-width:760px){.hero,.steps,.grid--2{grid-template-columns:1fr}.hero{padding-top:var(--sp-4)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -446,16 +450,15 @@ footer a{color:var(--brand-600);font-weight:600}
 <div class="container">
 <!-- ============ 1) الشريط العلوي: الشعار + Facebook + الوضع الليلي ============ -->
 <nav class="nav">
-  <!-- الشعار: ضع ملف logo.png بجانب index.html. لو الشعار فيه الاسم، احذف السطر الثاني -->
-  <a class="brand" href="#">
-    <img src="logo.png" alt="شعار AA Clinic" onerror="this.style.display='none'">
-    <span class="logo">AA Clinic</span>
+  <a class="brand" aria-label="AA Clinic، الصفحة الرئيسية" href="#">
+    <img src="Logo.png" alt="AA" width="218" height="102">
+    <span class="logo" lang="en">Clinic</span>
   </a>
   <div class="row" style="gap:.5rem">
     <a class="btn btn--sm fb" href="#" data-link="facebook" target="_blank" rel="noopener">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
       Facebook</a>
-    <button class="btn btn--soft btn--sm" id="theme" type="button" aria-label="تبديل الوضع">الوضع الليلي</button>
+    <button class="btn btn--soft btn--sm" id="theme" type="button" aria-label="تفعيل الوضع الليلي" title="تفعيل الوضع الليلي"><span aria-hidden="true">☾</span></button>
   </div>
 </nav>
 
@@ -463,21 +466,21 @@ footer a{color:var(--brand-600);font-weight:600}
 <div class="hero">
   <div>
     <h1>أدِر عيادتك من مكان واحد</h1>
-    <p>AA Clinic برنامج لإدارة العيادات يعمل على جهازك، ويناسب مختلف التخصصات وأحجام العيادات.</p>
+    <p>نظّم المواعيد وملفات المرضى والفواتير من جهاز الاستقبال. ويمكن لفريق العيادة العمل على نفس السجلات من متصفح كل جهاز عبر شبكة العيادة.</p>
     <div class="row row--wrap" style="gap:.75rem">
-      <a class="btn btn--primary btn--lg cta" href="#" data-link="setup">
+      <a class="btn btn--primary btn--lg cta" href="https://github.com/aa-systems346/AA-clinic/releases/download/v1.0.0/AA.Clinic.Setup.1.0.0.exe" download data-link="setup">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
-        تحميل البرنامج لويندوز</a>
+        تحميل البرنامج</a>
       <a class="btn btn--outline btn--lg" href="#features">تعرّف على المميزات</a>
     </div>
-    <div class="note">أحدث إصدار: <span data-text="version">1.0.0</span></div>
+    <div class="note">تجربة لمدة 14 يومًا تبدأ عند أول استخدام تشغيلي مصرح به. الإصدار <span data-text="version">1.0.0</span></div>
   </div>
   <!-- ===== صورة البرنامج =====
        احفظ لقطة الشاشة باسم screenshot.png وضعها بجانب index.html.
        لو غيّرت الاسم، عدّل src هنا. لو الصورة غير موجودة يظهر مربع فاضي مكانها. -->
   <div class="shot glass">
-    <img src="screenshot.png" alt="لقطة من برنامج AA Clinic" onerror="this.parentNode.classList.add('empty')">
-    <div class="shot__hint">ضع هنا لقطة شاشة البرنامج<br><small>احفظها باسم screenshot.png بجانب index.html</small></div>
+    <img src="Screenshot.png" alt="لقطة من برنامج AA Clinic" onerror="this.parentNode.classList.add('empty')">
+    <div class="shot__hint">معاينة شاشة البرنامج غير متاحة حاليًا.</div>
   </div>
 </div>
 
@@ -507,27 +510,27 @@ footer a{color:var(--brand-600);font-weight:600}
   </div>
 </section>
 
-<!-- ============ 4) التحميلات (البرنامج + السيرفر + الدليل) ============ -->
+<!-- ============ 4) التنزيل ودليل التشغيل والشبكة المحلية ============ -->
 <section id="downloads">
   <h2>التحميلات</h2>
   <div class="grid grid--3 feat">
     <div class="card card--hover">
       <span class="badge badge--brand">الأساسي</span>
       <h3>برنامج AA Clinic</h3>
-      <p>ملف التثبيت الرئيسي لويندوز. يُثبَّت على كل جهاز سيعمل عليه البرنامج.</p>
-      <a class="btn btn--primary btn--sm" href="#" data-link="setup">تحميل</a>
+      <p>ثبّت البرنامج على جهاز العيادة الرئيسي بنظام ويندوز 64 بت. وافتحه من متصفح الأجهزة الأخرى عبر شبكة العيادة.</p>
+      <a class="btn btn--primary btn--sm" href="https://github.com/aa-systems346/AA-clinic/releases/download/v1.0.0/AA.Clinic.Setup.1.0.0.exe" download data-link="setup">تحميل البرنامج</a>
     </div>
     <div class="card card--hover">
       <span class="badge badge--warning">للشبكة المحلية</span>
-      <h3>إعداد السيرفر</h3>
-      <p>لتشغيل العيادة على أكثر من جهاز بشبكة محلية. فُكّ الضغط وشغّله على الجهاز الرئيسي في أي وقت، حتى بعد تثبيت البرنامج.</p>
-      <a class="btn btn--soft btn--sm" href="#" data-link="server">تحميل</a>
+      <h3>الشبكة من داخل البرنامج</h3>
+      <p>شغّل أو أوقف وضع الشبكة من داخل AA Clinic. لا يوجد ملف سيرفر منفصل للتنزيل.</p>
+      <a class="btn btn--soft btn--sm" href="user-guide.html#network">خطوات ربط الأجهزة</a>
     </div>
     <div class="card card--hover">
       <span class="badge">مرجع</span>
       <h3>دليل الاستخدام</h3>
       <p>شرح التثبيت والتفعيل والاستخدام خطوة بخطوة.</p>
-      <a class="btn btn--outline btn--sm" href="#" data-link="guide" target="_blank" rel="noopener">فتح الدليل</a>
+      <a class="btn btn--outline btn--sm" href="user-guide.html" data-link="guide">فتح الدليل</a>
     </div>
   </div>
 </section>
@@ -536,38 +539,62 @@ footer a{color:var(--brand-600);font-weight:600}
 <section>
   <h2>ابدأ في ثلاث خطوات</h2>
   <div class="steps">
-    <div class="card"><div class="num">1</div><p>نزّل ملف التثبيت من الزر أعلاه.</p></div>
-    <div class="card"><div class="num">2</div><p>شغّل الملف واتبع شاشة التثبيت.</p></div>
-    <div class="card"><div class="num">3</div><p>أكمل إعداد العيادة، وتبدأ فترة تجريبية 14 يومًا تلقائيًا.</p></div>
+    <div class="card"><div class="num">1</div><p>اختر جهاز ويندوز في الاستقبال يمكن أن يظل قيد التشغيل طوال ساعات العمل.</p></div>
+    <div class="card"><div class="num">2</div><p>ثبّت البرنامج على الجهاز الرئيسي وأكمل إعداد العيادة وحساب المدير.</p></div>
+    <div class="card"><div class="num">3</div><p>لربط جهاز إضافي، فعّل «الشبكة المحلية» من الإعدادات، ثم انسخ عنوان الدخول وافتحه في متصفح الجهاز الآخر.</p></div>
   </div>
 </section>
 
-<!-- ============ 6) الأسئلة الشائعة (انسخ أي بلوك details لإضافة سؤال) ============ -->
-<section>
-  <h2>أسئلة شائعة</h2>
-  <details class="glass glass--md"><summary>ظهرت رسالة تحذير من ويندوز عند التثبيت</summary>
-    <p>هذا يحدث مع البرامج الجديدة. اضغط «مزيد من المعلومات» ثم «تشغيل على أي حال». يمكنك أيضًا فحص الملف على VirusTotal (ضع الرابط هنا).</p></details>
-  <details class="glass glass--md"><summary>هل يحتاج البرنامج إنترنت؟</summary>
-    <p>لا. يعمل البرنامج بالكامل داخل العيادة بدون إنترنت، حتى على شبكة محلية بين عدة أجهزة.</p></details>
-  <details class="glass glass--md"><summary>كيف أحدّث البرنامج؟</summary>
-    <p>حمّل أحدث إصدار من هذه الصفحة وثبّته فوق القديم. بياناتك محفوظة في مسار مستقل ولا تتأثر بالتحديث.</p></details>
-  <details class="glass glass--md"><summary>هل توجد فترة تجريبية؟</summary>
-    <p>نعم، 14 يومًا مجانًا بكامل المزايا، وتبدأ تلقائيًا بعد إعداد العيادة. عند الترقية تبقى كل بياناتك كما هي.</p></details>
-  <details class="glass glass--md"><summary>ماذا لو تعطل جهاز العيادة؟</summary>
-    <p>يأخذ البرنامج نسخة احتياطية يوميًا تلقائيًا، ويمكنك حفظها على قرص آخر أو فلاشة واستعادتها بضغطة زر.</p></details>
+<!-- ============ 6) الأسئلة الشائعة ============ -->
+<section id="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">أسئلة شائعة</h2>
+  <details class="glass glass--md">
+    <summary>هل يحتاج البرنامج إلى الإنترنت؟</summary>
+    <p>لا، يعمل <bdi dir="ltr">AA Clinic</bdi> دون إنترنت على الجهاز الرئيسي وعبر الشبكة المحلية للعيادة.</p>
+  </details>
+  <details class="glass glass--md">
+    <summary>كيف أفتح البرنامج على أجهزة العيادة الأخرى؟</summary>
+    <p>يفعّل المدير «الشبكة المحلية» من التطبيق على الجهاز الرئيسي. بعدها تفتح الأجهزة الأخرى عنوان الدخول في المتصفح وهي متصلة بنفس شبكة العيادة. <a href="user-guide.html#network">خطوات ربط الأجهزة</a></p>
+  </details>
+  <details class="glass glass--md"><summary>هل أستطيع استخدام جهاز ماك أو تابلت في غرفة الكشف؟</summary>
+    <p>نعم، من المتصفح. ثبّت البرنامج على جهاز رئيسي بنظام ويندوز 64 بت، ثم فعّل الشبكة المحلية عليه. على الماك أو التابلت، اتصل بشبكة العيادة الخاصة وافتح عنوان الدخول الذي يعرضه الجهاز الرئيسي.</p></details>
+  <details class="glass glass--md"><summary>كيف أحدّث البرنامج على جهاز الاستقبال؟</summary>
+    <p>احفظ نسخة احتياطية خارج الجهاز، ثم أغلق البرنامج وثبّت الإصدار الجديد فوق النسخة الحالية. بعد فتحه، راجع سجلًا معروفًا وحالة الترخيص واتصال الأجهزة. <a href="user-guide.html#migration">النقل والتحديث</a></p></details>
+  <details class="glass glass--md">
+    <summary>ماذا أفعل لو ظهر تحذير من ويندوز؟</summary>
+    <p>إذا طلب ويندوز الإذن بتثبيت الملف الرسمي الذي فتحته، راجع اسم الملف ثم اختر «نعم». وإذا عرض «قام Windows بحماية جهاز الكمبيوتر»، فراجع <a href="user-guide.html#windows-warning">خطوات التحقق وخيارات التشغيل</a>.</p>
+  </details>
+  <details class="glass glass--md">
+    <summary>ماذا أفعل لو نسيت كلمة المرور؟</summary>
+    <p>يستطيع مدير العيادة إعادة تعيين كلمة مرور الموظف. لو المدير نسي بيانات دخوله، يختار «نسيت بيانات دخول المدير؟» من شاشة الدخول ويتبع خطوات التحقق المعروضة في <a href="user-guide.html#accounts">دليل الحسابات</a>.</p>
+  </details>
+  <details class="glass glass--md">
+    <summary>هل أستطيع استرجاع بياناتي لو تعطّل الجهاز الرئيسي؟</summary>
+    <p>نعم، إذا كانت لديك نسخة سليمة محفوظة خارج الجهاز. ثبّت البرنامج على جهاز ويندوز بديل واختر «استعادة من ملف نسخة احتياطية» في شاشة الإعداد الأول. ستعود السجلات حتى وقت النسخة. <a href="user-guide.html#restore-file">خطوات استعادة الملف وتسجيل الدخول</a></p>
+  </details>
 </section>
 
 <!-- ============ 7) أسفل الصفحة: الدعم ============ -->
-<footer>للدعم والاستفسار: <a href="#" data-link="whatsapp">واتساب</a> أو <a href="#" data-link="facebook" target="_blank" rel="noopener">Facebook</a></footer>
+<footer>للدعم والاستفسار: <a href="#" data-link="whatsapp" lang="en" dir="ltr">WhatsApp</a> أو <a href="#" data-link="facebook" target="_blank" rel="noopener">Facebook</a></footer>
 </div>
 <script>
 (function(){
   var root=document.documentElement,btn=document.getElementById('theme');
   var saved=null;try{saved=localStorage.getItem('aa-theme')}catch(e){}
-  function set(d){root.setAttribute('data-theme',d?'dark':'light');btn.textContent=d?'الوضع الفاتح':'الوضع الليلي'}
+  function set(d){root.setAttribute('data-theme',d?'dark':'light');var label=d?'تفعيل الوضع الفاتح':'تفعيل الوضع الليلي';btn.firstElementChild.textContent=d?'☀':'☾';btn.setAttribute('aria-label',label);btn.title=label}
   set(saved==='dark');
   document.querySelectorAll('[data-text]').forEach(function(t){var v=window.LINKS&&window.LINKS[t.dataset.text];if(v)t.textContent=v});
-  document.querySelectorAll('[data-link]').forEach(function(a){var u=window.LINKS&&window.LINKS[a.dataset.link];if(u)a.href=u});
+  var releaseUrl=null;
+  try {
+    var candidate=new URL(window.LINKS.setup);
+    if(candidate.protocol==='https:' && candidate.hostname==='github.com' && /^\/aa-systems346\/aa-clinic\/releases\/download\/[^/]+\/[^/]+\.exe$/i.test(decodeURIComponent(candidate.pathname)) && !candidate.search && !candidate.hash) releaseUrl=candidate.href;
+  } catch(e) {}
+  document.querySelectorAll('[data-link]').forEach(function(a){
+    var key=a.dataset.link;
+    if(key==='setup'){
+      if(releaseUrl) a.href=releaseUrl;
+    } else if(window.LINKS[key]) a.href=window.LINKS[key];
+  });
   btn.addEventListener('click',function(){var d=root.getAttribute('data-theme')!=='dark';set(d);try{localStorage.setItem('aa-theme',d?'dark':'light')}catch(e){}});
 })();
 </script>

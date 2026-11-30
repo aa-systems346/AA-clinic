@@ -1,533 +1,264 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl" data-theme="light">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light">
-<link rel="icon" href="logo.png">
-<title>دليل التثبيت والتشغيل | AA Clinic</title>
-<!-- الخط (Cairo) من Google Fonts: لا تعدّل السطرين الجايين -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="دليل تشغيل AA Clinic من تثبيت البرنامج وإعداد العيادة إلى ربط الأجهزة والنسخ الاحتياطي والاستعادة.">
+<title>دليل تشغيل AA Clinic</title>
+<script>
+try {
+  const saved = localStorage.getItem('aa-theme');
+  if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
+} catch {}
+</script>
 <style>
-/* ==========================================================================
-   Glass Design System  |  RTL-first  |  Light + Dark themes
-   مستخرج من ملفي CSS (Tailwind builds). مستقل بالكامل: لا يحتاج Tailwind.
-   الاستخدام: <html dir="rtl" lang="ar" data-theme="light|dark">
-   ========================================================================== */
-
-/* ---------- 1) Design Tokens (غيّر الثيم من هنا فقط) ---------- */
 :root {
-  /* Brand — لتغيير هوية أي برنامج غيّر هذه فقط */
-  --brand-500: #3b82f6;   /* blue-500 */
-  --brand-600: #2563eb;   /* blue-600 */
-  --brand-700: #1d4ed8;
-  --accent-500: #6366f1;  /* indigo-500 */
-  --accent-600: #4f46e5;
-
-  /* Status */
-  --success-500: #10b981; --success-600: #059669; --success-50: #ecfdf5; --success-100: #d1fae5;
-  --warning-500: #f59e0b; --warning-600: #d97706; --warning-50: #fffbeb; --warning-100: #fef3c7;
-  --danger-500:  #ef4444; --danger-600:  #dc2626; --danger-50:  #fef2f2; --danger-100:  #fee2e2;
-  --info-500:    #06b6d4; --info-50: #ecfeff;
-  --violet-500:  #8b5cf6; --violet-600: #7c3aed; --violet-50: #f5f3ff;
-  --orange-500:  #f97316;
-  --teal-500:    #14b8a6;
-
-  /* Typography */
-  --font-ui: "Cairo", "Tajawal", "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  --fs-xs: .75rem;  --fs-sm: .875rem; --fs-base: 1rem;
-  --fs-lg: 1.125rem; --fs-xl: 1.25rem; --fs-2xl: 1.5rem; --fs-3xl: 1.875rem; --fs-4xl: 2.25rem;
-
-  /* Radius */
-  --r-sm: .375rem; --r-md: .5rem; --r-lg: .75rem; --r-xl: 1rem; --r-full: 9999px;
-
-  /* Spacing */
-  --sp-1: .25rem; --sp-2: .5rem; --sp-3: .75rem; --sp-4: 1rem; --sp-5: 1.25rem; --sp-6: 1.5rem; --sp-8: 2rem;
-
-  /* Glass blur levels */
-  --blur-sm: 4px; --blur: 8px; --blur-md: 12px; --blur-xl: 24px;
-
-  /* Motion */
-  --ease: cubic-bezier(.4, 0, .2, 1);
-  --dur: .15s; --dur-md: .3s;
-
-  /* Z layers */
-  --z-sticky: 10; --z-dropdown: 20; --z-modal: 50; --z-toast: 9998; --z-top: 9999;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / .05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / .1), 0 2px 4px -2px rgb(0 0 0 / .1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / .1), 0 4px 6px -4px rgb(0 0 0 / .1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / .1), 0 8px 10px -6px rgb(0 0 0 / .1);
-  --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / .25);
-  --shadow-inset-glass: inset 0 1px 0 rgba(255, 255, 255, .85);
-}
-
-/* ---------- Light theme (default) ---------- */
-:root, [data-theme="light"] {
-  --bg-app: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #eef2ff 100%); /* slate-50 → blue-50 → indigo-50 */
-  --text: #1f2937;            /* gray-800 */
-  --text-muted: #6b7280;      /* gray-500 */
-  --text-soft: #9ca3af;       /* gray-400 */
-  --surface: rgba(255, 255, 255, .80);          /* glass card */
-  --surface-strong: rgba(255, 255, 255, .95);   /* modal / dropdown */
-  --surface-subtle: rgba(249, 250, 251, .80);   /* gray-50/80 */
-  --border: rgba(226, 232, 240, .80);           /* slate-200/80 */
-  --border-strong: #d1d5db;                     /* gray-300 */
-  --hover-bg: rgba(239, 246, 255, .60);         /* blue-50/60 */
-  --input-bg: rgba(255, 255, 255, .90);
-  --overlay: rgba(0, 0, 0, .50);
-  --glass-shadow: var(--shadow-lg), var(--shadow-inset-glass);
-  --ring: rgba(59, 130, 246, .40);
   color-scheme: light;
+  --bg: linear-gradient(135deg,#f8fafc 0%,#eff6ff 50%,#eef2ff 100%); --panel: #fff; --text: #1e293b; --muted: #475569;
+  --line: #dce4f3; --accent: #214db8; --soft: #edf3ff;
+  --hero-a: #fafdff; --hero-b: #e0e7ff; --shadow: 0 12px 36px #2139700d;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
 }
-
-/* ---------- Dark theme (stone glass) ---------- */
-[data-theme="dark"] {
-  --bg-app: linear-gradient(135deg, #1c1917 0%, #292524 50%, #1c1917 100%); /* stone-900 / 800 */
-  --text: #f5f5f4;            /* stone-100 */
-  --text-muted: #d6d3d1;      /* stone-300 */
-  --text-soft: #a8a29e;       /* stone-400 */
-  --surface: rgba(41, 37, 36, .60);             /* stone-800/60 */
-  --surface-strong: rgba(28, 25, 23, .85);
-  --surface-subtle: rgba(28, 25, 23, .50);      /* stone-900/50 */
-  --border: rgba(255, 255, 255, .15);           /* white/15 */
-  --border-strong: rgba(255, 255, 255, .20);
-  --hover-bg: rgba(255, 255, 255, .10);         /* white/10 */
-  --input-bg: rgba(28, 25, 23, .50);
-  --overlay: rgba(0, 0, 0, .60);
-  --glass-shadow: 0 10px 15px -3px rgb(28 25 23 / .4), inset 0 1px 0 rgba(255, 255, 255, .10);
-  --ring: rgba(255, 255, 255, .20);
+:root[data-theme="dark"] {
   color-scheme: dark;
+  --bg:linear-gradient(135deg,#1c1917,#292524,#1c1917); --panel:#242221; --text:#fafaf9; --muted:#d6d3d1; --hero-a:#282523; --hero-b:#36333d;
+  --line:#49433f; --accent:#b9d0ff; --soft:#343542; --shadow:none;
 }
-
-/* ---------- 2) Base / Reset ---------- */
-*, *::before, *::after { box-sizing: border-box; border: 0 solid var(--border); }
-html { line-height: 1.5; -webkit-text-size-adjust: 100%; font-family: var(--font-ui); }
-body {
-  margin: 0; min-height: 100vh;
-  font-family: var(--font-ui); color: var(--text);
-  background: var(--bg-app); background-attachment: fixed;
-  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+:root[data-theme="light"] { color-scheme: light; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:100vh; background:var(--bg); background-attachment:fixed; color:var(--text); line-height:1.85; }
+a { color:var(--accent); text-underline-offset:.25em; }
+a:focus-visible, button:focus-visible { outline:3px solid var(--accent); outline-offset:4px; }
+.skip { position:absolute; inset-inline-start:1rem; transform:translateY(-180%); z-index:2; }
+.skip:focus { transform:translateY(.25rem); background:var(--panel); padding:.4rem .8rem; }
+.frame { width:min(100% - 2rem, 71rem); margin-inline:auto; }
+.top { background:var(--panel); border-block-end:1px solid var(--line); }
+.top .frame { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.7rem 1.3rem; padding-block:.8rem; }
+.brand { display:inline-flex; direction:ltr; align-items:center; gap:.4rem; font-weight:800; font-size:1.2rem; color:#171717; text-decoration:none; }
+.brand img { width:auto; height:2rem; }
+[data-theme="dark"] .brand { color:#fafafa; }
+.actions { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; }
+#theme { width:44px; height:44px; padding:0; font:1.45rem/1 "Segoe UI Symbol",sans-serif; }
+.actions a, button { font:inherit; font-size:.91rem; font-weight:650; color:var(--accent); background:var(--panel); border:1px solid var(--line); border-radius:.65rem; padding:.32rem .82rem; text-decoration:none; }
+button { cursor:pointer; }
+.hero { margin-block:1.4rem 1.7rem; padding:clamp(1.4rem,4vw,3.1rem); border-radius:1.25rem; color:var(--text); border:1px solid var(--line); box-shadow:var(--shadow); background:linear-gradient(135deg,var(--hero-a),var(--hero-b)); }
+.hero h1 { font-size:clamp(1.9rem,5.5vw,3.25rem); line-height:1.3; margin:0 0 .65rem; }
+.hero p { color:var(--muted); max-width:43rem; margin:0 0 1.25rem; font-size:1.07rem; }
+.hero a { display:inline-block; background:linear-gradient(to left,#2563eb,#1d4ed8); color:white; font-weight:750; padding:.43rem .85rem; border-radius:.6rem; text-decoration:none; }
+.hero a:focus-visible { outline-color:var(--accent); }
+.layout { display:grid; grid-template-columns:14.5rem minmax(0,1fr); gap:1.35rem; align-items:start; }
+nav { position:sticky; inset-block-start:1rem; padding:1rem; border-radius:1rem; background:var(--panel); border:1px solid var(--line); }
+nav h2 { margin:0 0 .35rem; font-size:1rem; }
+nav a { display:block; text-decoration:none; border-radius:.45rem; padding:.27rem .55rem; }
+nav a:hover, .actions a:hover, button:hover { background:var(--soft); }
+.chapter { scroll-margin-top:1rem; margin-block-end:1rem; border-radius:1rem; padding:clamp(1.1rem,3.2vw,2rem); border:1px solid var(--line); background:var(--panel); box-shadow:var(--shadow); }
+.chapter:last-child { margin-block-end:0; }
+.chapter h2 { margin:0 0 .55rem; font-size:clamp(1.38rem,3vw,1.75rem); line-height:1.45; }
+.chapter h3 { margin:1.2rem 0 .3rem; font-size:1.12rem; }
+.chapter p { margin:.5rem 0; }
+.chapter .lead { color:var(--muted); }
+.chapter .notice { margin-block:.8rem; border-inline-start:4px solid var(--accent); background:var(--soft); padding:.65rem .8rem; border-radius:.4rem; font-weight:650; }
+.chapter ol { padding-inline-start:1.45rem; margin:.25rem 0 .6rem; }
+.chapter li { padding-inline-start:.2rem; margin:.28rem 0; }
+.chapter li::marker { color:var(--accent); font-weight:700; }
+.chapter .flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.5rem; padding:0; list-style:none; margin-block:.95rem 1.15rem; counter-reset:flow; }
+.flow li { counter-increment:flow; background:var(--soft); border:1px solid var(--line); border-radius:.6rem; padding:.55rem; font-size:.88rem; line-height:1.5; }
+.flow li::before { content:counter(flow); display:block; color:var(--accent); font-weight:800; margin-block-end:.18rem; }
+footer { margin-block:1.5rem; padding-block:1rem; border-block-start:1px solid var(--line); color:var(--muted); display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+@media (max-width:49rem) {
+  .layout { grid-template-columns:1fr; gap:1rem; }
+  nav { position:static; }
+  .nav-items { display:flex; flex-wrap:wrap; gap:.28rem; }
+  nav a { background:var(--soft); }
 }
-[dir="rtl"] body { text-align: right; }
-h1, h2, h3, h4, p { margin: 0; }
-button, input, select, textarea { font: inherit; color: inherit; margin: 0; }
-button { cursor: pointer; background: none; }
-img, svg { display: block; max-width: 100%; }
-table { border-collapse: collapse; }
-[hidden] { display: none !important; }
-:focus-visible { outline: 2px solid var(--brand-500); outline-offset: 2px; }
-::selection { background: rgba(59, 130, 246, .25); }
-
-/* Scrollbar */
-* { scrollbar-width: thin; scrollbar-color: rgba(107, 114, 128, .4) transparent; }
-::-webkit-scrollbar { width: 8px; height: 8px; }
-::-webkit-scrollbar-thumb { background: rgba(107, 114, 128, .4); border-radius: var(--r-full); }
-
-/* ---------- 3) Glass surfaces ---------- */
-.glass {
-  background: var(--surface);
-  -webkit-backdrop-filter: blur(var(--blur-xl)); backdrop-filter: blur(var(--blur-xl));
-  border: 1px solid var(--border);
-  border-radius: var(--r-xl);
-  box-shadow: var(--glass-shadow);
-}
-.glass--md { -webkit-backdrop-filter: blur(var(--blur-md)); backdrop-filter: blur(var(--blur-md)); }
-.glass--sm { -webkit-backdrop-filter: blur(var(--blur-sm)); backdrop-filter: blur(var(--blur-sm)); }
-.glass--strong { background: var(--surface-strong); }
-.glass--subtle { background: var(--surface-subtle); box-shadow: none; }
-
-/* Page layout */
-.app { display: flex; min-height: 100vh; }
-.app__main { flex: 1; min-width: 0; padding: var(--sp-6); }
-.container { width: 100%; max-width: 1280px; margin-inline: auto; padding-inline: var(--sp-4); }
-.page-header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-4); margin-bottom: var(--sp-6); flex-wrap: wrap; }
-.page-title { font-size: var(--fs-2xl); font-weight: 700; }
-.page-subtitle { font-size: var(--fs-sm); color: var(--text-muted); }
-
-/* Sidebar / Topbar */
-.sidebar { width: 16rem; padding: var(--sp-4); display: flex; flex-direction: column; gap: var(--sp-2); border-radius: 0; border-block: 0; border-inline-start: 0; }
-.topbar { position: sticky; top: 0; z-index: var(--z-sticky); padding: var(--sp-3) var(--sp-6); display: flex; align-items: center; justify-content: space-between; border-radius: 0; border-inline: 0; border-top: 0; }
-.nav-item { display: flex; align-items: center; gap: var(--sp-3); padding: .625rem var(--sp-4); border-radius: var(--r-lg); color: var(--text-muted); font-weight: 500; transition: all var(--dur) var(--ease); }
-.nav-item:hover { background: var(--hover-bg); color: var(--text); }
-.nav-item.is-active { background: linear-gradient(to left, var(--brand-500), var(--accent-500)); color: #fff; box-shadow: 0 10px 15px -3px rgb(99 102 241 / .25); }
-
-/* ---------- 4) Cards ---------- */
-.card { background: var(--surface); -webkit-backdrop-filter: blur(var(--blur-xl)); backdrop-filter: blur(var(--blur-xl));
-  border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--glass-shadow); padding: var(--sp-5); }
-.card__header { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); }
-.card__title { font-size: var(--fs-lg); font-weight: 600; }
-.card--hover { transition: transform var(--dur-md) var(--ease), box-shadow var(--dur-md) var(--ease), border-color var(--dur-md) var(--ease); }
-.card--hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-xl); border-color: rgba(96, 165, 250, .5); }
-
-/* Stat cards with tinted gradient wash */
-.stat { position: relative; overflow: hidden; padding: var(--sp-5); border-radius: var(--r-xl); border: 1px solid var(--border); background: var(--surface); }
-.stat::after { content: ""; position: absolute; top: 0; inset-inline-end: 0; width: 6rem; height: 6rem; border-bottom-left-radius: 9999px; background: linear-gradient(135deg, rgba(59, 130, 246, .10), rgba(79, 70, 229, .05)); pointer-events: none; }
-.stat--success::after { background: linear-gradient(135deg, rgba(16, 185, 129, .10), rgba(6, 78, 59, .05)); }
-.stat--warning::after { background: linear-gradient(135deg, rgba(245, 158, 11, .10), rgba(249, 115, 22, .05)); }
-.stat--danger::after  { background: linear-gradient(135deg, rgba(239, 68, 68, .10), rgba(239, 68, 68, .03)); }
-.stat--violet::after  { background: linear-gradient(135deg, rgba(139, 92, 246, .10), rgba(99, 102, 241, .05)); }
-.stat__label { font-size: var(--fs-sm); color: var(--text-muted); }
-.stat__value { font-size: var(--fs-3xl); font-weight: 700; font-variant-numeric: tabular-nums; }
-
-/* ---------- 5) Buttons ---------- */
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--sp-2);
-  padding: .5rem 1rem; border-radius: var(--r-lg);
-  font-size: var(--fs-sm); font-weight: 600; line-height: 1.25rem; white-space: nowrap;
-  color: #fff; background: linear-gradient(to left, var(--brand-500), var(--brand-600));
-  box-shadow: 0 10px 15px -3px rgb(59 130 246 / .25);
-  transition: all var(--dur) var(--ease); user-select: none;
-}
-.btn:hover { background: linear-gradient(to left, var(--brand-600), var(--brand-700)); transform: scale(1.03); }
-.btn:active { transform: scale(.95); }
-.btn:disabled, .btn.is-disabled { opacity: .5; cursor: not-allowed; transform: none; background: linear-gradient(to left, #9ca3af, #6b7280); box-shadow: none; }
-.btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface-strong), 0 0 0 4px var(--ring); }
-
-.btn--primary { background: linear-gradient(to left, var(--accent-500), var(--accent-600)); box-shadow: 0 10px 15px -3px rgb(99 102 241 / .25); }
-.btn--success { background: linear-gradient(to left, var(--success-500), var(--success-600)); box-shadow: 0 10px 15px -3px rgb(16 185 129 / .25); }
-.btn--warning { background: linear-gradient(to left, var(--warning-500), var(--warning-600)); box-shadow: 0 10px 15px -3px rgb(245 158 11 / .25); }
-.btn--danger  { background: linear-gradient(to left, var(--danger-500), var(--danger-600)); box-shadow: 0 10px 15px -3px rgb(239 68 68 / .25); }
-.btn--violet  { background: linear-gradient(to left, var(--violet-500), var(--violet-600)); box-shadow: 0 10px 15px -3px rgb(139 92 246 / .25); }
-.btn--dark    { background: linear-gradient(to left, #57534e, #1c1917); box-shadow: 0 10px 15px -3px rgb(28 25 23 / .4); }
-
-.btn--soft { color: var(--text); background: rgba(243, 244, 246, 1); box-shadow: none; }
-.btn--soft:hover { background: #e5e7eb; transform: none; }
-[data-theme="dark"] .btn--soft { background: rgba(255, 255, 255, .10); }
-[data-theme="dark"] .btn--soft:hover { background: rgba(255, 255, 255, .20); }
-
-.btn--outline { color: var(--text); background: transparent; border: 1px solid var(--border-strong); box-shadow: none; }
-.btn--outline:hover { background: var(--hover-bg); border-color: var(--brand-500); transform: none; }
-
-.btn--ghost { color: var(--text-muted); background: transparent; box-shadow: none; }
-.btn--ghost:hover { background: var(--hover-bg); color: var(--text); transform: none; }
-
-.btn--sm { padding: .25rem .75rem; font-size: var(--fs-xs); border-radius: var(--r-md); }
-.btn--lg { padding: .75rem 1.5rem; font-size: var(--fs-base); border-radius: var(--r-xl); }
-.btn--block { width: 100%; }
-.btn--icon { padding: .5rem; border-radius: var(--r-full); }
-.btn--icon:hover { transform: none; }
-
-/* Spinner داخل الزر */
-.spinner { width: 1rem; height: 1rem; border: 2px solid currentColor; border-top-color: transparent; border-radius: 50%; animation: spin 1s linear infinite; }
-
-/* ---------- 6) Tabs ---------- */
-.tabs { display: flex; gap: var(--sp-1); padding: var(--sp-1); background: var(--surface-subtle); border: 1px solid var(--border);
-  border-radius: var(--r-xl); -webkit-backdrop-filter: blur(var(--blur-md)); backdrop-filter: blur(var(--blur-md)); overflow-x: auto; }
-.tab { flex: 0 0 auto; display: inline-flex; align-items: center; gap: var(--sp-2); padding: .5rem 1rem; border-radius: var(--r-lg);
-  font-size: var(--fs-sm); font-weight: 500; color: var(--text-muted); transition: all var(--dur) var(--ease); }
-.tab:hover { background: var(--hover-bg); color: var(--text); }
-.tab.is-active { color: #fff; background: linear-gradient(to left, var(--brand-500), var(--brand-600)); box-shadow: 0 10px 15px -3px rgb(59 130 246 / .25); }
-.tab__badge { min-width: 1.25rem; padding: 0 .375rem; font-size: 11px; line-height: 1.25rem; text-align: center; border-radius: var(--r-full); background: rgba(255, 255, 255, .25); }
-
-/* Underline tabs (بديل) */
-.tabs--line { background: none; border: 0; border-bottom: 1px solid var(--border); border-radius: 0; padding: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
-.tabs--line .tab { border-radius: 0; border-bottom: 2px solid transparent; }
-.tabs--line .tab.is-active { background: none; box-shadow: none; color: var(--brand-600); border-bottom-color: var(--brand-600); }
-
-/* ---------- 7) Forms ---------- */
-.field { display: flex; flex-direction: column; gap: var(--sp-1); }
-.label { font-size: var(--fs-sm); font-weight: 500; color: var(--text-muted); }
-.input, .select, .textarea {
-  width: 100%; padding: .5rem .75rem; font-size: var(--fs-sm);
-  color: var(--text); background: var(--input-bg);
-  border: 1px solid var(--border-strong); border-radius: var(--r-lg);
-  transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
-}
-.input::placeholder, .textarea::placeholder { color: var(--text-soft); }
-.input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--brand-500); box-shadow: 0 0 0 2px var(--ring); }
-.input:disabled, .select:disabled, .textarea:disabled { opacity: .6; cursor: not-allowed; }
-.input.is-invalid, .select.is-invalid { border-color: var(--danger-500); box-shadow: 0 0 0 2px rgba(239, 68, 68, .25); }
-.select { appearance: none; -webkit-appearance: none; padding-inline-end: 2.25rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%236b7280'%3E%3Cpath d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E");
-  background-repeat: no-repeat; background-size: 1.25rem; background-position: left .5rem center; }
-[dir="ltr"] .select { background-position: right .5rem center; }
-.textarea { min-height: 5rem; resize: vertical; }
-.field__error { font-size: var(--fs-xs); color: var(--danger-600); }
-.field__hint { font-size: var(--fs-xs); color: var(--text-soft); }
-input[type="checkbox"], input[type="radio"] { width: 1rem; height: 1rem; accent-color: var(--brand-500); }
-input[type="file"]::file-selector-button { margin-inline-end: var(--sp-3); padding: .375rem .75rem; border: 0; border-radius: var(--r-md); font-weight: 600; cursor: pointer; background: var(--warning-100); color: var(--warning-600); }
-.form-grid { display: grid; gap: var(--sp-4); grid-template-columns: 1fr; }
-@media (min-width: 768px) { .form-grid--2 { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .form-grid--3 { grid-template-columns: repeat(3, 1fr); } }
-
-/* Toggle switch */
-.switch { position: relative; width: 2.75rem; height: 1.5rem; flex: none; }
-.switch input { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 1; }
-.switch__track { position: absolute; inset: 0; border-radius: var(--r-full); background: #d1d5db; transition: background var(--dur-md) var(--ease); }
-.switch__track::after { content: ""; position: absolute; top: 2px; inset-inline-start: 2px; width: 1.25rem; height: 1.25rem; border-radius: 50%; background: #fff; box-shadow: var(--shadow-sm); transition: transform var(--dur-md) var(--ease); }
-.switch input:checked + .switch__track { background: var(--success-500); }
-[dir="rtl"] .switch input:checked + .switch__track::after { transform: translateX(-1.25rem); }
-[dir="ltr"] .switch input:checked + .switch__track::after { transform: translateX(1.25rem); }
-
-/* ---------- 8) Tables ---------- */
-.table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--r-xl); background: var(--surface); -webkit-backdrop-filter: blur(var(--blur-md)); backdrop-filter: blur(var(--blur-md)); }
-.table { width: 100%; font-size: var(--fs-sm); }
-.table th { padding: .75rem 1rem; font-weight: 600; text-align: start; color: var(--text-muted); background: var(--surface-subtle); white-space: nowrap; }
-.table td { padding: .75rem 1rem; border-top: 1px solid var(--border); vertical-align: middle; }
-.table tbody tr { transition: background var(--dur) var(--ease); }
-.table tbody tr:hover { background: var(--hover-bg); }
-.table .num { font-variant-numeric: tabular-nums; text-align: center; }
-.table .actions { display: flex; gap: var(--sp-2); justify-content: flex-end; }
-
-/* ---------- 9) Badges ---------- */
-.badge { display: inline-flex; align-items: center; gap: .25rem; padding: .125rem .625rem; font-size: var(--fs-xs); font-weight: 600; border-radius: var(--r-full); background: #f3f4f6; color: #374151; }
-.badge--success { background: var(--success-100); color: #065f46; }
-.badge--warning { background: var(--warning-100); color: #92400e; }
-.badge--danger  { background: var(--danger-100);  color: #991b1b; }
-.badge--info    { background: #cffafe; color: #155e75; }
-.badge--violet  { background: #ede9fe; color: #5b21b6; }
-.badge--brand   { background: #dbeafe; color: #1e40af; }
-[data-theme="dark"] .badge { background: rgba(255, 255, 255, .10); color: var(--text); }
-
-/* ---------- 10) Alerts ---------- */
-.alert { display: flex; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); border: 1px solid; font-size: var(--fs-sm); }
-.alert--info    { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
-.alert--success { background: var(--success-50); border-color: #a7f3d0; color: #065f46; }
-.alert--warning { background: var(--warning-50); border-color: #fde68a; color: #92400e; }
-.alert--danger  { background: var(--danger-50);  border-color: #fecaca; color: #991b1b; }
-
-/* ---------- 11) Modal / Dropdown / Toast ---------- */
-.modal-backdrop { position: fixed; inset: 0; z-index: var(--z-modal); display: flex; align-items: center; justify-content: center; padding: var(--sp-4);
-  background: var(--overlay); -webkit-backdrop-filter: blur(var(--blur-sm)); backdrop-filter: blur(var(--blur-sm)); }
-.modal { width: 100%; max-width: min(100%, 28rem); max-height: 90vh; overflow: auto; padding: var(--sp-6);
-  background: var(--surface-strong); -webkit-backdrop-filter: blur(var(--blur-xl)); backdrop-filter: blur(var(--blur-xl));
-  border: 1px solid var(--border); border-radius: var(--r-xl); box-shadow: var(--shadow-2xl); }
-.modal--lg { max-width: 48rem; } .modal--xl { max-width: 72rem; }
-.modal__header { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-4); }
-.modal__title { font-size: var(--fs-xl); font-weight: 700; }
-.modal__footer { display: flex; gap: var(--sp-2); justify-content: flex-start; margin-top: var(--sp-6); }
-
-.dropdown { position: relative; display: inline-block; }
-.dropdown__menu { position: absolute; top: calc(100% + .25rem); inset-inline-start: 0; z-index: var(--z-dropdown); min-width: 12rem; padding: var(--sp-1);
-  background: var(--surface-strong); border: 1px solid var(--border); border-radius: var(--r-lg); box-shadow: var(--shadow-xl); -webkit-backdrop-filter: blur(var(--blur-xl)); backdrop-filter: blur(var(--blur-xl)); }
-.dropdown__item { display: flex; width: 100%; align-items: center; gap: var(--sp-2); padding: .5rem .75rem; font-size: var(--fs-sm); text-align: start; border-radius: var(--r-md); color: var(--text); }
-.dropdown__item:hover { background: var(--hover-bg); }
-.dropdown__item--danger { color: var(--danger-600); }
-
-.toast-stack { position: fixed; top: var(--sp-4); inset-inline-end: var(--sp-4); z-index: var(--z-toast); display: flex; flex-direction: column; gap: var(--sp-2); }
-.toast { min-width: 16rem; padding: var(--sp-3) var(--sp-4); border-radius: var(--r-lg); color: #fff; font-size: var(--fs-sm); font-weight: 500; box-shadow: var(--shadow-xl); background: linear-gradient(to left, var(--success-500), var(--success-600)); }
-.toast--danger { background: linear-gradient(to left, var(--danger-500), var(--danger-600)); }
-.toast--warning { background: linear-gradient(to left, var(--warning-500), var(--warning-600)); }
-.toast--info { background: linear-gradient(to left, var(--brand-500), var(--brand-600)); }
-
-.tooltip-dim { opacity: .35; }
-.skeleton { background: linear-gradient(90deg, rgba(0,0,0,.06), rgba(0,0,0,.12), rgba(0,0,0,.06)); border-radius: var(--r-md); animation: pulse 2s var(--ease) infinite; }
-
-/* ---------- 12) Utilities (الأكثر استخدامًا فقط) ---------- */
-.row { display: flex; align-items: center; gap: var(--sp-3); }
-.row--between { justify-content: space-between; }
-.row--wrap { flex-wrap: wrap; }
-.col { display: flex; flex-direction: column; gap: var(--sp-3); }
-.grid { display: grid; gap: var(--sp-4); }
-.grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-@media (max-width: 900px) { .grid--3, .grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .grid--2, .grid--3, .grid--4 { grid-template-columns: 1fr; } .sidebar { display: none; } .app__main { padding: var(--sp-3); } }
-.text-muted { color: var(--text-muted); } .text-soft { color: var(--text-soft); }
-.text-success { color: var(--success-600); } .text-danger { color: var(--danger-600); } .text-warning { color: var(--warning-600); }
-.text-xs { font-size: var(--fs-xs); } .text-sm { font-size: var(--fs-sm); } .text-lg { font-size: var(--fs-lg); }
-.fw-medium { font-weight: 500; } .fw-semibold { font-weight: 600; } .fw-bold { font-weight: 700; }
-.num { font-variant-numeric: tabular-nums; }
-.mono { font-family: var(--font-mono); }
-.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-.no-print { }
-
-/* ---------- 13) Animations ---------- */
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes pulse { 50% { opacity: .5; } }
-.animate-spin { animation: spin 1s linear infinite; }
-.animate-pulse { animation: pulse 2s cubic-bezier(.4, 0, .6, 1) infinite; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
-
-/* ---------- 14) Print (A4) ----------
-   الفكرة: يتم إخفاء التطبيق وطباعة عنصر واحد فقط: <div class="print-area">...</div>
-   (يوضع كابن مباشر لـ body خارج #root).                                      */
-.print-area { display: none; }
+@media (max-width:34rem) { .chapter .flow { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media print {
-  @page { size: A4; margin: 10mm; }
-  body { background: #fff !important; color: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  #root, .no-print, .sidebar, .topbar, .toast-stack, .btn { display: none !important; }
-  body > .print-area { display: block !important; font-size: 9pt; line-height: 1.3; color: #000; direction: rtl; }
-  .print-area--compact { font-size: 7pt; }
-  .print-header { margin-bottom: 6mm; font-size: 9pt; }
-  .print-title { font-size: 12pt; font-weight: 700; margin: 0 0 3mm; text-align: center; }
-  .print-meta { font-size: 8pt; line-height: 1.4; }
-  .print-meta p { margin: 0 0 1.5mm; }
-  .print-table { width: 100%; border-collapse: collapse; table-layout: auto; }
-  .print-table thead { display: table-header-group; }
-  .print-table tr { page-break-inside: avoid; }
-  .print-table th, .print-table td { border: .5pt solid #333; padding: 1.5mm 2mm; vertical-align: top; overflow-wrap: break-word; }
-  .print-table th { background: #f0f0f0; font-weight: 700; }
-  .print-ok { color: #166534; font-weight: 600; }
-  .print-bad { color: #991b1b; font-weight: 600; }
-  /* لو الطباعة من داخل مودال: ألغِ قيود الموضع والارتفاع */
-  .modal-backdrop { position: static !important; background: none !important; padding: 0 !important; backdrop-filter: none !important; }
-  .modal { max-height: none !important; overflow: visible !important; box-shadow: none !important; border: 0 !important; background: #fff !important; }
+  :root { --panel:white; --bg:white; --text:black; --muted:#23334d; --line:#bbc4d3; --accent:#214db8; --soft:#f2f5fa; --shadow:none; }
+  .top, nav, footer, .hero a, .skip { display:none; }
+  .frame { width:100%; } .layout { display:block; }
+  .hero { background:none; color:black; margin:0; padding:.5rem 0 1rem; }
+  .hero p { color:#23334d; }
+  .chapter { border:0; padding:.25rem 0; box-shadow:none; }
+  h2, h3 { break-after:avoid; }
 }
-
-</style>
-<style>
-.cta{padding:1rem 2rem;font-size:var(--fs-lg);box-shadow:0 14px 30px -8px rgb(99 102 241 / .55)}
-.shot{padding:var(--sp-2);overflow:hidden}
-.shot img{width:100%;height:auto;display:block;border-radius:var(--r-lg)}
-.shot__hint{display:none}
-.shot.empty img{display:none}
-.shot.empty .shot__hint{display:flex;flex-direction:column;gap:.4rem;min-height:260px;align-items:center;justify-content:center;text-align:center;border:2px dashed var(--brand-500);border-radius:var(--r-lg);color:var(--text-muted);font-weight:600}
-.btn{text-decoration:none}
-.feat .btn{margin-top:var(--sp-3)}
-.feat .badge{margin-bottom:var(--sp-2)}
-.btn.fb{background:#1877f2;direction:ltr;padding:.4rem 1rem;font-size:var(--fs-sm);box-shadow:0 8px 16px -6px rgb(24 119 242 / .6)}
-.btn.fb:hover{background:#0f63d4}
-html[data-theme="light"]{background:#f8fafc}
-html[data-theme="dark"]{background:#1c1917}
-body{position:relative;overflow-x:hidden}
-body::before,body::after{content:"";position:fixed;z-index:-1;width:34rem;height:34rem;border-radius:50%;filter:blur(90px);opacity:.3;pointer-events:none}
-body::before{background:#a5b4fc;top:-10rem;inset-inline-start:-8rem}
-body::after{background:#5eead4;bottom:-12rem;inset-inline-end:-8rem}
-[data-theme="dark"] body::before,[data-theme="dark"] body::after{opacity:.18}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:var(--sp-4) 0}
-.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none}
-.brand img{height:44px;width:auto;max-width:160px;object-fit:contain}
-.logo{font-size:var(--fs-2xl);font-weight:800;background:linear-gradient(to left,var(--brand-600),var(--accent-500));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:var(--sp-8);align-items:center;padding:var(--sp-8) 0 4rem}
-.hero h1{font-size:clamp(2rem,5vw,3.25rem);font-weight:800;line-height:1.4;margin-bottom:var(--sp-4)}
-.hero p{color:var(--text-muted);font-size:var(--fs-lg);line-height:1.9;margin-bottom:var(--sp-6);max-width:32em}
-.hero .note{font-size:var(--fs-sm);color:var(--text-muted);margin-top:var(--sp-3)}
-.qrow{display:flex;justify-content:space-between;align-items:center;padding:.7rem 1rem;margin-top:var(--sp-2);border-radius:var(--r-lg);border:1px solid var(--border);background:var(--surface-subtle);font-size:var(--fs-sm);font-weight:500}
-.qrow.now{border-color:var(--brand-500)}
-section{padding:var(--sp-8) 0}
-h2{font-size:var(--fs-3xl);font-weight:700;margin-bottom:var(--sp-5)}
-.feat h3{font-size:var(--fs-lg);font-weight:600;margin-bottom:var(--sp-2)}
-.feat p{color:var(--text-muted);font-size:var(--fs-sm);line-height:1.8}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-4)}
-.num{display:inline-flex;width:2.25rem;height:2.25rem;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-weight:700;margin-bottom:var(--sp-3);background:linear-gradient(to left,var(--brand-500),var(--accent-500))}
-details{padding:var(--sp-4) var(--sp-5);margin-bottom:var(--sp-3)}
-summary{cursor:pointer;font-weight:600}
-details p{color:var(--text-muted);margin-top:var(--sp-2);font-size:var(--fs-sm);line-height:1.9}
-footer{text-align:center;padding:var(--sp-8) 0;color:var(--text-muted);font-size:var(--fs-sm)}
-footer a{color:var(--brand-600);font-weight:600}
-@media(max-width:760px){.hero,.steps,.grid--2{grid-template-columns:1fr}.hero{padding-top:var(--sp-4)}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style>
-<style>
-.doc-wrap{max-width:820px}
-.doc-head{padding:var(--sp-6) 0 var(--sp-4)}
-.doc-head h1{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;margin:var(--sp-3) 0}
-.doc-head p{color:var(--text-muted);font-size:var(--fs-lg);line-height:1.9}
-.sec{margin-bottom:var(--sp-5);padding:var(--sp-5)}
-.sec h2{font-size:var(--fs-2xl);font-weight:700;display:flex;align-items:center;gap:.75rem;margin:0 0 var(--sp-4)}
-.sec h2 .n{flex:none;display:inline-flex;width:2.2rem;height:2.2rem;align-items:center;justify-content:center;border-radius:50%;color:#fff;font-size:var(--fs-base);background:linear-gradient(to left,var(--brand-500),var(--accent-500))}
-.sec h3{font-size:var(--fs-lg);font-weight:700;margin:var(--sp-4) 0 var(--sp-2)}
-.sec p,.sec li{line-height:2}
-.sec ol,.sec ul{padding-inline-start:1.5rem;margin:var(--sp-2) 0}
-.sec li{margin:.4rem 0}
-.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block;font-family:Consolas,Menlo,monospace;font-size:.88em;background:var(--surface-subtle);border:1px solid var(--border);padding:0 .45rem;border-radius:6px}
-.tip{border-inline-start:4px solid var(--accent-500);background:var(--surface-subtle);padding:.7rem 1rem;border-radius:var(--r-lg);margin:var(--sp-3) 0}
-@media print{.no-print{display:none!important}body::before,body::after{display:none}body,html{background:#fff!important}.card{box-shadow:none!important;backdrop-filter:none!important;background:#fff!important;border:1px solid #ddd;break-inside:avoid}}
 </style>
 </head>
-<body>
-<div class="container doc-wrap">
-<nav class="nav no-print">
-  <a class="brand" href="index.html"><img src="logo.png" alt="" onerror="this.style.display='none'"><span class="logo">AA Clinic</span></a>
-  <div class="row" style="gap:.5rem">
-    <a class="btn btn--ghost btn--sm" href="index.html">الرئيسية</a>
-    <button class="btn btn--primary btn--sm" type="button" onclick="window.print()">حفظ كـ PDF</button>
+<body id="top">
+<a class="skip" href="#install">انتقل إلى الدليل</a>
+<header class="top">
+  <div class="frame">
+    <a class="brand" href="index.html" aria-label="العودة إلى صفحة AA Clinic"><img src="Logo.png" width="218" height="102" alt="AA"><span lang="en">Clinic</span></a>
+    <div class="actions"><a href="index.html">الصفحة الرئيسية</a><button type="button" id="theme" hidden></button></div>
   </div>
-</nav>
-
-<div class="doc-head">
-  <span class="badge badge--brand">الإصدار 1.0.0</span>
-  <h1>دليل التثبيت والتشغيل للعميل</h1>
-  <p>مرحبًا بك في نظام <b>AA Clinic</b> لإدارة العيادات والمراكز الطبية. يوضح هذا الدليل خطوات تثبيت البرنامج وتشغيله وحماية بيانات عيادتك بسهولة ودون خبرة تقنية.</p>
-</div>
-
-<!-- ======== 1 ======== -->
-<div class="card sec"><h2><span class="n">1</span>التثبيت والتشغيل لأول مرة</h2>
+</header>
+<div class="frame">
+  <header class="hero">
+    <h1>دليل تشغيل <bdi dir="ltr">AA Clinic</bdi></h1>
+    <p>خطوات واضحة لإعداد العيادة على جهاز الاستقبال، وتشغيل باقي الأجهزة من المتصفح، وحفظ نسخة من بياناتك.</p>
+    <a href="#install">ابدأ بالتثبيت</a>
+  </header>
+  <div class="layout">
+    <nav aria-labelledby="sections-title"><h2 id="sections-title">في هذا الدليل</h2><div class="nav-items">
+<a href="#install">التثبيت</a>
+<a href="#accounts">الحسابات والترخيص</a>
+<a href="#daily">العمل اليومي</a>
+<a href="#billing">الفواتير والطباعة</a>
+<a href="#network">الشبكة المحلية</a>
+<a href="#backup">النسخ والاستعادة</a>
+<a href="#migration">النقل والتحديث</a>
+    </div></nav>
+    <main>
+<section class="chapter" id="install" aria-labelledby="install-heading">
+<h2 id="install-heading">التثبيت لأول مرة</h2>
+<p class="lead">اختَر الجهاز الرئيسي قبل التثبيت. الأفضل عادةً هو كمبيوتر الاستقبال، لأنه يظل قيد التشغيل طوال ساعات عمل العيادة وتحتاجه الأجهزة الأخرى للوصول إلى النظام.</p>
+<p class="notice">ثبّت <bdi dir="ltr">AA Clinic</bdi> على جهاز رئيسي واحد فقط. بقية أجهزة العيادة تفتح النظام من المتصفح باستخدام العنوان الذي يظهر بعد تفعيل الشبكة المحلية.</p>
 <ol>
-<li>استخدم ملف التثبيت الرسمي الوحيد: <span class="ltr">AA-Clinic-Setup.exe</span></li>
-<li>انقر مرتين على الملف واتبع خطوات معالج التثبيت، وسيُنشئ البرنامج اختصارًا باسم <b>AA Clinic</b> على سطح المكتب وفي قائمة ابدأ (<bdi>Start</bdi>).</li>
-<li>إذا ظهرت نافذة موافقة الأمان من ويندوز أثناء التثبيت، اضغط <b>موافق</b> (<bdi>Yes</bdi>).</li>
-<li>افتح البرنامج من أيقونة <b>AA Clinic</b>. في المرة الأولى قد يستغرق الفتح نحو دقيقة ريثما يجهّز النظام قاعدة بيانات العيادة تلقائيًا في الخلفية.</li>
-<li>تُحفظ بيانات العيادة تلقائيًا في مسار مستقل <span class="ltr">C:\ProgramData\ClinicFlow</span> خارج مجلد البرنامج، فتبقى بياناتك آمنة حتى لو أعدت تثبيت البرنامج أو حدّثته.</li>
-</ol></div>
-
-<!-- ======== 2 ======== -->
-<div class="card sec"><h2><span class="n">2</span>الإعداد الأولي والفترة التجريبية والترخيص</h2>
-<ol>
-<li><b>معالج الإعداد الأول:</b> عند أول فتح تظهر شاشة إعداد العيادة لإدخال اسم العيادة وشعارها وبيانات حساب المدير الأساسي.</li>
-<li><b>الفترة التجريبية (14 يومًا):</b> بمجرد إتمام الإعداد تبدأ تلقائيًا فترة تجريبية مجانية بكامل المزايا، دون أي مفتاح.</li>
-<li><b>الترقية للباقة المدفوعة:</b>
-<ul>
-<li>ادخل بحساب المدير وانتقل من القائمة الجانبية إلى <b>«الترخيص»</b>.</li>
-<li>اضغط <b>«نسخ معرف العيادة»</b> وأرسله إلى الدعم الفني لإصدار مفتاح الترخيص الخاص بعيادتك.</li>
-<li>بعد استلام المفتاح افتح تبويب <b>«تفعيل الترخيص»</b>، والصق المفتاح، واضغط تفعيل.</li>
-</ul></li>
+<li>استخدم كمبيوتر ويندوز ٦٤ بت مخصصًا للاستقبال أو جهازًا ثابتًا يؤدي نفس الدور. تأكد أنه سيبقى مشغّلًا والبرنامج مفتوحًا طوال ساعات العمل، مع إبقاء الجهاز خارج وضع السكون في هذه الفترة.</li>
+<li>نزّل ملف التثبيت من رابط <bdi dir="ltr">AA Clinic</bdi> الموجود في رسالة التسليم الرسمية. إذا كانت هناك بصمة منشورة للملف، طابقها قبل تشغيله. عند اختلافها، أعد تنزيل الملف من الرابط الرسمي.</li>
+<li>اضغط مرتين على ملف التثبيت واتبع المعالج. إذا طلب ويندوز موافقة المسؤول أثناء التثبيت الذي بدأته بنفسك، خلي مسؤول الجهاز يراجع الطلب ويوافق عليه.</li>
+<li>افتح <bdi dir="ltr">AA Clinic</bdi> من اختصار سطح المكتب أو قائمة ابدأ. انتظر تجهيز قاعدة البيانات المحلية في أول تشغيل، ثم افتح شاشة «إعداد العيادة» أو سجّل الدخول إذا كانت العيادة مهيأة بالفعل.</li>
 </ol>
-<div class="tip"><b>ملاحظة:</b> تفعيل الترخيص أو ترقية الباقة يحتفظ بجميع بيانات المرضى والمواعيد والفواتير التي سجلتها أثناء الفترة التجريبية دون تغيير.</div></div>
-
-<!-- ======== 3 ======== -->
-<div class="card sec"><h2><span class="n">3</span>النسخ الاحتياطي وحماية البيانات (مهم جدًا)</h2>
-<p>يحمي <b>AA Clinic</b> بياناتك بآليتين:</p>
+<h3 id="windows-warning">ماذا أختار إذا عرض ويندوز رسالة عند التثبيت؟</h3>
+<p>راجع اسم الملف ومصدره، وطابق بصمة SHA-256 إن كانت منشورة مع الإصدار. عند اختلاف البصمة توقف وأعد تنزيل المثبّت الرسمي.</p>
 <ul>
-<li><b>النسخ التلقائي اليومي:</b> نسخة كاملة تلقائيًا عند فتح البرنامج يوميًا دون أن تضغط أي زر، مع الاحتفاظ بآخر 14 نسخة.</li>
-<li><b>النسخ اليدوي الفوري:</b> أنشئ نسخة احتياطية في أي لحظة بضغطة زر.</li>
+<li><strong>طلب إذن لإجراء تغييرات على الجهاز.</strong> قد يظهر «ناشر غير معروف» لأن المثبّت غير موقّع. إذا كنت أنت من فتح المثبّت الرسمي وتحققت منه، اختر «نعم» لإكمال التثبيت. قد يحتاج حساب ويندوز العادي إلى بيانات مسؤول الجهاز.</li>
+<li><strong>رسالة «قام Windows بحماية جهاز الكمبيوتر».</strong> عند تحذير السمعة للملف الذي تحققت منه، اختر «مزيد من المعلومات» (<bdi>More info</bdi>)، ثم «تشغيل على أي حال» (<bdi>Run anyway</bdi>) إذا أتاح ويندوز الخيار.</li>
+<li><strong>حظر التشغيل أو اكتشاف تهديد.</strong> إذا لم يظهر خيار المتابعة، استخدم جهازًا تسمح سياسته بتثبيت الإصدار أو راجع مسؤول الجهاز المُدار. إذا ذكر التنبيه فيروسًا أو برنامجًا ضارًا، أوقف التثبيت واترك الحماية مفعّلة.</li>
 </ul>
-<h3>خطوة ذهبية لحمايتك من تلف ويندوز</h3>
-<p>المسار الافتراضي للنسخ هو قرص النظام (<span class="ltr">C:</span>). لحماية بياناتك إذا سقط الويندوز أو أُجري له فورمات:</p>
+<p>بعد فتح البرنامج، انتقل إلى <a href="#accounts">إعداد عيادة جديدة</a>. إذا كنت تنقل عيادة قائمة إلى هذا الجهاز، انتقل من شاشة الإعداد مباشرة إلى <a href="#restore-file">الاستعادة من ملف</a>.</p>
+</section>
+<section class="chapter" id="accounts" aria-labelledby="accounts-heading">
+<h2 id="accounts-heading">إعداد العيادة والحسابات</h2>
+<p class="lead">اعمل الإعداد مرة واحدة على الجهاز الرئيسي. خصص لكل شخص حسابًا باسمه حسب دوره.</p>
+<h3>إعداد العيادة</h3>
 <ol>
-<li>ادخل بحساب المدير وانتقل إلى <b>«الإعدادات»</b> ثم قسم <b>«النسخ الاحتياطي»</b>.</li>
-<li>غيّر مسار الحفظ إلى قرص آخر غير قرص الويندوز، مثل <span class="ltr">D:\AA-Clinic-Backups</span> ثم اضغط حفظ.</li>
-<li>ستُحفظ كل النسخ التلقائية واليدوية في هذا المجلد، وننصح بنسخه دوريًا على فلاشة خارجية (<bdi>USB</bdi>).</li>
-<li><b>استعادة نسخة سابقة:</b> من نفس الشاشة اختر أي نسخة واضغط <b>«استعادة»</b> ثم أعد تشغيل البرنامج لتعود البيانات كما كانت لحظة أخذ النسخة.</li>
-</ol></div>
-
-<!-- ======== 4 ======== -->
-<div class="card sec"><h2><span class="n">4</span>إدارة الحسابات واستعادة كلمات المرور</h2>
-<h3>أ) إذا نسي موظف الاستقبال أو المحاسب أو الطبيب كلمة المرور</h3>
-<ol>
-<li>يدخل <b>المدير</b> (<bdi>Admin</bdi>) إلى <b>«إدارة المستخدمين»</b> من القائمة الجانبية، حيث يظهر البريد المسجّل لكل مستخدم.</li>
-<li>يفتح بيانات الموظف ويضغط <b>«إعادة تعيين كلمة المرور»</b>.</li>
-<li>يولّد النظام <b>كلمة مرور مؤقتة لمرة واحدة</b> يسلّمها المدير للموظف، وتُغلق تلقائيًا أي جلسات قديمة لهذا الحساب.</li>
-<li>عند دخول الموظف بالكلمة المؤقتة، <b>يلزمه البرنامج بتعيين كلمة مرور جديدة</b> قبل أن يفتح أي شاشة.</li>
+<li>في شاشة «إعداد العيادة» اكتب اسمها بالعربية والإنجليزية، وأدخل الهاتف والعنوان، وراجع العملة الافتراضية المعروضة.</li>
+<li>اكتب اسم المدير وبريده وكلمة مرور قوية من ٨ أحرف على الأقل. أكّد كلمة المرور واضغط «إنشاء العيادة». احفظ بيانات الدخول في مكان خاص بالمدير.</li>
+<li>بعد الدخول افتح «الإعدادات» وراجع اسم العيادة وبياناتها والشعار وساعات العمل. تأكد من التاريخ والوقت والمنطقة الزمنية على الجهاز الرئيسي.</li>
 </ol>
-<h3>ب) إذا نسي المدير (صاحب العيادة) البريد الإلكتروني أو كلمة المرور</h3>
+<h3>الحسابات وصلاحيات الموظفين</h3>
 <ol>
-<li>من شاشة تسجيل الدخول اضغط <b>«نسيت بيانات دخول المدير؟»</b> بالأسفل.</li>
-<li>ستظهر نافذة فيها <b>تلميح للبريد المسجّل</b> للمدير، و<b>«كود طلب الاستعادة»</b> المرتبط بجهاز العيادة.</li>
-<li>اضغط <b>«نسخ الكود»</b> وأرسله للدعم الفني لتحصل فورًا على <b>«كود الاستجابة الموقّع»</b> (صالح لمدة ساعة ولهذا الجهاز فقط).</li>
-<li>الصق كود الاستجابة في النافذة، فيظهر البريد الكامل للمدير، ثم اكتب كلمة مرور جديدة واحفظها.</li>
-</ol></div>
-
-<!-- ======== 5 ======== -->
-<div class="card sec"><h2><span class="n">5</span>التشغيل على أكثر من جهاز (الشبكة المحلية)</h2>
-<ul>
-<li>يعمل البرنامج بالكامل داخل العيادة <b>بدون إنترنت</b>.</li>
-<li>يُثبَّت البرنامج بقاعدة بياناته على <b>الجهاز الرئيسي للعيادة فقط</b>.</li>
-<li>لتفعيل التشغيل على أكثر من جهاز، فُكّ ضغط ملف <b>إعداد السيرفر</b> (<span class="ltr">AA-Clinic-Server</span>) وشغّله على الجهاز الرئيسي. يمكنك تشغيله في أي وقت، حتى بعد تثبيت البرنامج.</li>
-<li>لربط أجهزة الأطباء أو الاستقبال الفرعية:
+<li>من «الإدارة» افتح «إدارة المستخدمين» وأضف الموظف. اكتب اسمه وبريده وحدد دوره حسب شغله، ثم احفظ.</li>
+<li>اطلب من الموظف تسجيل الدخول بحسابه وفتح الأقسام التي يستخدمها. إذا غاب قسم، راجع دور الموظف وباقة العيادة من حساب المدير.</li>
+<li>لو موظف نسي كلمة المرور، يطلب إعادة تعيينها من المدير. عند ظهور طلب تغيير كلمة المرور المؤقتة، يعين الموظف كلمة مرور جديدة. لو المدير نسي بيانات دخوله، يختار «نسيت بيانات دخول المدير؟» من شاشة الدخول. إذا طلبت الشاشة رمز استجابة، اتبع التعليمات الظاهرة وراجع <a href="#help">طريقة إرسال رمز الطلب</a>.</li>
+</ol>
+<h3>تفعيل الاشتراك ومراجعة الباقة</h3>
+<ol><li>افتح «الترخيص» على الجهاز الرئيسي. تعرض «إدارة الترخيص» الباقة والحالة ومدة السريان والوحدات المرخّصة بحسب الشهادة.</li>
+<li>لإصدار شهادة لهذا الجهاز، استخدم «تسجيل هوية هذا الجهاز» إذا طلبت الشاشة ذلك، ثم «كود التفعيل» و«نسخ الكود». استخدم الكود لإصدار الشهادة عبر قناة التفعيل الرسمية.</li>
+<li>الصق الشهادة التي استلمتها في «شهادة الترخيص»، واضغط «حفظ الشهادة» ثم «تحديث الحالة». تأكد من اسم الباقة وحالة الوصول قبل البدء.</li></ol>
+</section>
+<section class="chapter" id="daily" aria-labelledby="daily-heading">
+<h2 id="daily-heading">العمل اليومي من الحجز إلى الزيارة</h2>
+<p class="lead">ابدأ بمريض تجريبي قبل إدخال البيانات الحقيقية. كل مستخدم يشتغل بالحساب المخصص له.</p>
+<h3>تسجيل المريض وحجز الموعد</h3>
 <ol>
-<li>تأكد أن الأجهزة على نفس شبكة العيادة (راوتر <bdi>Wi-Fi</bdi> أو كابل <bdi>LAN</bdi>).</li>
-<li>افتح المتصفح (<bdi>Chrome</bdi> أو <bdi>Edge</bdi>) على الجهاز الفرعي واكتب عنوان الجهاز الرئيسي متبوعًا بالمنفذ، مثال: <span class="ltr">http://192.168.1.20:3456</span> فيفتح النظام فورًا وبنفس السرعة.</li>
-</ol></li>
-</ul></div>
-
-<!-- ======== 6 ======== -->
-<div class="card sec"><h2><span class="n">6</span>إرشادات برامج الحماية</h2>
-<p>لتجنب أن تحجز برامج مكافحة الفيروسات (<bdi>Windows Defender</bdi> وغيره) ملفات قاعدة البيانات أو تبطئ البرنامج، أضف هذه المجلدات إلى قائمة الاستثناءات (<bdi>Exclusions</bdi>):</p>
-<ul>
-<li>مجلد البرنامج: <span class="ltr">C:\Program Files\AA Clinic</span></li>
-<li>مجلد قاعدة البيانات: <span class="ltr">C:\ProgramData\ClinicFlow</span></li>
-<li>مجلد النسخ الاحتياطي المخصص: مثل <span class="ltr">D:\AA-Clinic-Backups</span></li>
-</ul></div>
-
-<footer class="no-print">للدعم الفني تواصل معنا عبر صفحتنا الرسمية.</footer>
+<li>افتح «المرضى» وابحث بالاسم أو رقم الهاتف. إذا وجدت ملف المريض، افتحه حتى تظل زياراته في سجل واحد.</li>
+<li>للمريض الجديد اضغط «تسجيل مريض جديد». املأ الحقول المطلوبة وراجع الاسم ورقم التواصل قبل الحفظ.</li>
+<li>افتح «المواعيد» واختر اليوم والوقت والمريض والطبيب حسب الخيارات المتاحة. احفظ الموعد وراجعه في جدول اليوم. افتح الموعد نفسه عند تغيير وقته أو تحديث حالته.</li>
+</ol>
+<h3>السجل الطبي والوصفة</h3>
+<ol>
+<li>افتح «السجلات الطبية» واضغط «إنشاء سجل طبي»، أو استخدم خيار إنشاء سجل الزيارة داخل الموعد إذا ظهر.</li>
+<li>راجع اسم المريض والطبيب والموعد. اختر التخصص أو القالب المناسب لو ظهر، واكتب بيانات الزيارة في الحقول المتاحة، ثم اضغط «حفظ السجل».</li>
+<li>لو هتطبع وصفة، افتحها من الزيارة وراجع بيانات المريض والوصفة على المعاينة قبل الطباعة.</li>
+</ol>
+<h3>متابعة الشغل خلال اليوم</h3>
+<p>استخدم «لوحة التحكم» وشاشة «المواعيد» لمراجعة جدول اليوم. افتح ملف المريض عند الحاجة إلى زياراته السابقة أو تقريره. سجّل الخروج عند ترك جهاز مشترك.</p>
+</section>
+<section class="chapter" id="billing" aria-labelledby="billing-heading">
+<h2 id="billing-heading">الفواتير والتقارير والطباعة</h2>
+<p class="lead">راجع المستند على الشاشة قبل تسجيل الدفع أو طباعته. ظهور الأقسام والأزرار حسب صلاحية المستخدم وباقة العيادة.</p>
+<h3>إنشاء فاتورة وتسجيل الدفع</h3>
+<ol>
+<li>افتح «الفواتير» واضغط «إنشاء فاتورة». اختر المريض وحدد البنود والكميات والأسعار والجهة الدافعة إن كانت تعاقدية.</li>
+<li>راجع الإجمالي وحصة المريض والجهة إن ظهرت، ثم احفظ. إذا بدا المبلغ مختلفًا عن الاتفاق، راجع البند أو جهة الدفع قبل إضافة أي دفعة.</li>
+<li>افتح الفاتورة، وسجّل مبلغ الدفعة وطريقة الدفع في القسم المخصص. راجع سجل المدفوعات والرصيد بعد الحفظ. إذا انقطع الاتصال، حدّث الفاتورة وتأكد من السجل قبل تكرار العملية.</li>
+</ol>
+<h3>الطباعة والتقارير</h3>
+<p>اضغط «طباعة» من المستند المطلوب. راجع اسم المريض والتاريخ والمبالغ في المعاينة، واختر الطابعة ومقاس الورق الذي تستخدمه العيادة. راجع عدد الصفحات قبل الإرسال للطابعة، واستخدم خيار حفظ <bdi dir="ltr">PDF</bdi> في ويندوز عند الحاجة.</p>
+<p>لو الطباعة مقصوصة، طابق مقاس الورق في المعاينة مع الورق في الطابعة. لو الفاتورة طويلة، راجع الصفحات كلها وتأكد من ظهور الإجماليات.</p>
+<h3>الأقسام الإضافية</h3>
+<p>حسب الباقة والصلاحيات، استخدم «الخدمات والتخصصات» لضبط الخيارات، و«الجهات الدافعة والعقود» و«التسويات» لمتابعة التعاقدات، و«المرتبات» للكشوف، و«التقارير» للمراجعة حسب المدة والفلاتر المعروضة.</p>
+<p>تعامل مع المطبوعات وملفات <bdi dir="ltr">PDF</bdi> كبيانات للعيادة. ارفعها أو شاركها فقط عبر الوسيلة التي تعتمدها عيادتك.</p>
+</section>
+<section class="chapter" id="network" aria-labelledby="network-heading">
+<h2 id="network-heading">ربط أجهزة العيادة</h2>
+<p class="lead">إذا كان البرنامج على جهاز الاستقبال وتريد فتحه على لابتوب الطبيب أو التابلت في غرفة الكشف، يكفي المتصفح على الجهاز الآخر. أبقِ جهاز الاستقبال قيد التشغيل والبرنامج مفتوحًا أثناء العمل.</p>
+<h3>تفعيل الشبكة من جهاز الاستقبال</h3>
+<ol><li>صل الأجهزة بشبكة العيادة الخاصة عبر الكابل أو شبكة الواي فاي الداخلية. الاتصال في هذا الإصدار غير مشفّر. استخدم شبكة موثوقة وافصل شبكة الزوار عنها.</li>
+<li>من تطبيق الجهاز الرئيسي، سجّل الدخول بحساب مدير العيادة. افتح «الإعدادات» ثم «الشبكة المحلية»، واضغط «تفعيل وضع الشبكة المحلية»، واقرأ رسالة التأكيد ووافق. انتظر إعادة تشغيل خادم العيادة.</li>
+<li>راجع «الاختيار المحفوظ» و«الاستماع المرصود». بعد تطبيق التفعيل يُعرض «يستمع على الشبكة». من «عناوين الدخول» اختر عنوان شبكة العيادة واضغط «نسخ». انسخ الرابط كاملًا بما فيه <bdi>http://</bdi> ورقم المنفذ. العنوان <bdi>0.0.0.0</bdi> يصف استماع الخادم؛ رابط المتصفح هو العنوان الموجود تحت «عناوين الدخول».</li>
+</ol>
+<h3>فتح العيادة من الجهاز الآخر</h3>
+<ol><li>افتح المتصفح على الجهاز الآخر والصق الرابط كاملًا في شريط العنوان. سجّل الدخول بحساب الموظف وافتح قائمة مسموحًا له بها، مثل «المواعيد».</li>
+<li>اترك البطاقة مفتوحة على الجهاز الرئيسي. يظهر وقت «آخر اتصال مؤكد» عادةً خلال بضع ثوانٍ من فتح القائمة. يمكنك الرجوع إلى هذا الوقت لمعرفة آخر مرة وصل فيها جهاز آخر.</li></ol>
+<h3>إذا لم يفتح الرابط</h3>
+<ol><li>تحقّق من فتح التطبيق على الجهاز الرئيسي ثم انسخ الرابط الحالي مرة أخرى. قد يتغير العنوان عند تغيير الشبكة. تأكد أن الجهاز الآخر متصل بشبكة العيادة الخاصة. إذا كان على شبكة الزوار أو يستخدم بيانات الشريحة، حوّله إلى شبكة العيادة ثم جرّب الرابط.</li>
+<li>افتح «تفاصيل جدار الحماية». زر «إعادة فحص القاعدة» يقرأ حالتها فقط. إذا تعذرت القراءة بالحساب العادي وظهر «فحص جدار الحماية بصلاحيات المسؤول»، يمكنك استخدامه من الجهاز الرئيسي والموافقة على طلب ويندوز لهذا الفحص.</li>
+<li>إذا كانت القاعدة مطابقة، جرّب الرابط من الجهاز الآخر. إذا كانت غائبة أو مختلفة وظهر «إصلاح قاعدة جدار الحماية»، راجع الطلب ثم وافق عليه وأعد اختبار الوصول. إذا عرض البرنامج أن سياسة المؤسسة تمنع تطبيق القاعدة، يتولى مسؤول شبكة العيادة مراجعتها.</li></ol>
+<h3>إيقاف الشبكة المحلية</h3>
+<p>اضغط «إيقاف وضع الشبكة المحلية» على الجهاز الرئيسي وانتظر تأكيد الإيقاف وظهور «يستمع محليًا فقط». جرّب الرابط نفسه في تبويب جديد على الجهاز الآخر؛ يتعذر فتحه، بينما تظل العيادة متاحة من التطبيق الرئيسي. قد تعرض صفحة كانت مفتوحة بالفعل رسالة تحقق مؤقتة حتى تحاول الاتصال من جديد.</p>
+</section>
+<section class="chapter" id="backup" aria-labelledby="backup-heading">
+<h2 id="backup-heading">النسخ الاحتياطي والاستعادة</h2>
+<p class="lead">النسخة الاحتياطية ترجع بيانات قاعدة العيادة إلى وقت إنشائها. احتفظ بنسخة منفصلة عن الجهاز الرئيسي عشان تفضل موجودة لو الجهاز أو قرصه تعطّل.</p>
+<h3>إنشاء نسخة والاحتفاظ بها</h3>
+<ol>
+<li>من الجهاز الرئيسي ادخل بحساب المدير، ثم افتح «الإعدادات» وقسم النسخ الاحتياطي.</li>
+<li>راجع «مسار حفظ النسخ الاحتياطية». اختر مجلدًا مخصصًا قابلًا للكتابة عبر «تغيير المجلد...» أو اكتب المسار ثم اضغط «حفظ المسار».</li>
+<li>فعّل النسخ اليومي من القسم نفسه إذا كان متوقفًا، وراجع تاريخ آخر نسخ تلقائي. اضبط «عدد النسخ التلقائية المحفوظة» من 1 إلى 365. عند نجاح نسخة جديدة تُحذف أقدم نسخة تلقائية تتجاوز العدد؛ تبقى النسخ اليدوية محفوظة. النسخ اليومي يعتمد على تشغيل البرنامج. اعمل نسخة يدوية قبل تحديث أو نقل أو استعادة.</li>
+<li>اضغط «إنشاء نسخة احتياطية» وانتظر الحالة «مكتملة». استخدم «تحقق» إذا كان الزر متاحًا، ثم «تنزيل» أو «فتح المجلد» من الجهاز الرئيسي. احفظ نسخة مؤرخة في وسيط منفصل ومحمي يسمح به صاحب العيادة.</li>
+</ol>
+<h3>استعادة نسخة تظهر في قائمة البرنامج</h3>
+<ol>
+<li>اتفق مع الموظفين على وقت توقف. اطلب منهم حفظ شغلهم والتوقف عن الاستخدام، ثم خُد نسخة حديثة من الوضع الحالي إن أمكن.</li>
+<li>راجع تاريخ النسخة المختارة. اضغط «استعادة» وأكّد بعد التأكد من التاريخ، لأن الاستعادة تستبدل بيانات العيادة بالحالة المحفوظة في النسخة.</li>
+<li>انتظر رسالة النجاح، ثم سجّل الدخول ببريد المدير وكلمة مروره وقت أخذ النسخة. راجع آخر موعد أو فاتورة معروفة قبل استئناف العمل.</li>
+</ol>
+<h3 id="restore-file">استعادة نسخة محفوظة على فلاشة أو قرص آخر</h3>
+<ol><li>على جهاز جديد، افتح «استعادة من ملف نسخة احتياطية» في شاشة «إعداد العيادة». في عيادة مهيأة، افتح الخيار نفسه من «الإعدادات» ثم «إدارة النسخ الاحتياطي» على الجهاز الرئيسي.</li>
+<li>اضغط «اختيار ملف النسخة» وحدد الملف الذي أنشأه AA Clinic. راجع تاريخ الملف والعيادة المقصودة. الاستعادة على تثبيت قائم تستبدل بياناته؛ أوقف إدخال السجلات، واحتفظ بنسخة خارجية حديثة. يحفظ البرنامج نسخة أمان قبل الاستبدال.</li>
+<li>اقرأ التأكيد وضع علامة الموافقة، ثم اضغط «تأكيد الاستعادة». اترك البرنامج مفتوحًا حتى تظهر رسالة النجاح. ادخل بحساب المدير كما كان وقت أخذ النسخة، وراجع سجلًا تعرفه.</li></ol>
+<p class="notice">يستعيد الملف السجلات والحسابات إلى وقت النسخة. يحتفظ الجهاز بترخيصه وهويته؛ عند النقل إلى جهاز جديد راجع <a href="#accounts">إجراء تفعيل الجهاز الجديد</a>.</p>
+</section>
+<section class="chapter" id="migration" aria-labelledby="migration-heading">
+<h2 id="migration-heading">نقل العيادة والتحديث</h2>
+<p class="lead">نقل العيادة له خطوتان. الأولى استرجاع بياناتها من نسخة قابلة للاستعادة، والثانية مراجعة الترخيص على الجهاز الرئيسي الجديد.</p>
+<h3>لو الجهاز القديم يشتغل</h3>
+<p>اتفق على موعد النقل. بعد توقف الإدخال، أنشئ نسخة حديثة وتحقق منها واحفظها خارج الجهاز. جهّز جهاز ويندوز الجديد، واحتفظ باسم النسخة وتاريخها ورقم إصدار البرنامج، ثم اتبع <a href="#restore-file">خطوات استعادة الملف على الجهاز الجديد</a>.</p>
+<p>بعد الاستعادة، افتح موعدًا أو فاتورة معروفة وراجع البيانات وحالة الترخيص، ثم اختبر الطباعة والاتصال من جهاز فرعي. وجّه الموظفين للعنوان الجديد بعد التأكد منه، وخلي جهازًا رئيسيًا واحدًا فقط للعمل اليومي.</p>
+<h3>لو الجهاز القديم تعطّل</h3>
+<p>اختر أحدث نسخة سليمة محفوظة خارج الجهاز، وثبّت البرنامج على الجهاز البديل واتبع <a href="#restore-file">خطوات الاستعادة</a>. راجع آخر سجلاتها وحدّد ما أُدخل بعد تاريخها. إذا لم توجد نسخة، احتفظ بالقرص الأصلي وتجنب تهيئته حتى تتضح إمكانية قراءة بياناته.</p>
+<h3>قبل تحديث البرنامج أو إعادة تثبيته</h3>
+<p>خُد نسخة حديثة خارج الجهاز، وأنه عمل الأجهزة الفرعية. أغلق التطبيق وثبّت الإصدار الرسمي فوق النسخة الحالية على نفس الجهاز. بعد التحديث راجع رقم الإصدار وتسجيل الدخول وسجلًا معروفًا والطباعة والشبكة إن كنت تستخدمها.</p>
+<h3 id="help">إذا احتجت مساعدة بعد تجربة الخطوات</h3>
+<p>دوّن وقت المشكلة، وإصدار البرنامج، وآخر خطوة نجحت، وهل تأثر الجهاز الرئيسي أم جهاز فرعي. عند إرسال لقطة عبر قناة التواصل الرسمية أخفِ أسماء المرضى وأرقامهم. عند استرداد دخول المدير، استخدم قناة الاستعادة المعتمدة لتبادل كود الطلب والاستجابة واحتفظ بكلمة المرور لنفسك.</p>
+</section>
+    </main>
+  </div>
+  <footer><span>دليل العميل · <bdi dir="ltr">AA Clinic</bdi></span><a href="#top">العودة إلى الأعلى</a></footer>
 </div>
+<script>
+const themeButton = document.getElementById('theme');
+const root = document.documentElement;
+
+function currentTheme() {
+  return root.dataset.theme === 'dark' ? 'dark' : 'light';
+}
+function labelTheme() {
+  const dark = currentTheme() === 'dark';
+  themeButton.textContent = dark ? '☀' : '☾';
+  themeButton.title = dark ? 'تفعيل الوضع الفاتح' : 'تفعيل الوضع الليلي';
+  themeButton.setAttribute('aria-label', themeButton.title);
+}
+themeButton.addEventListener('click', () => {
+  root.dataset.theme = currentTheme() === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('aa-theme', root.dataset.theme); } catch {}
+  labelTheme();
+});
+
+labelTheme();
+themeButton.hidden = false;
+</script>
 </body>
 </html>
