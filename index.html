@@ -19,11 +19,12 @@
      ================================================================ -->
 <script>
 window.LINKS = {
-  setup:    "https://github.com/aa-systems346/AA-clinic/releases/download/v.1.1.4/AA.Clinic.Setup.1.1.4.exe",
+  setup:    "https://github.com/aa-systems346/AA-clinic/releases/download/v1.1.5/AA.Clinic.Setup.1.1.5.exe",
   guide:    "user-guide.html",
   facebook: "https://www.facebook.com/share/1FNBX4NZNc/?mibextid=wwXIfr",
+  instagram: "https://www.instagram.com/aa_systems?bqrl=bWEwbDRiMnQzY21n",   // ضع رابط صفحة إنستجرام هنا بين علامتي التنصيص؛ يظهر الزر تلقائيًا بعد ما تكتبه
   whatsapp: "https://wa.me/201153339959",
-  version:  "1.1.4"
+  version:  "1.1.5"
 };
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -407,8 +408,14 @@ input[type="file"]::file-selector-button { margin-inline-end: var(--sp-3); paddi
 .btn{text-decoration:none}
 .feat .btn{margin-top:var(--sp-3)}
 .feat .badge{margin-bottom:var(--sp-2)}
+.nav .btn.fb,.nav .btn.ig,.nav .btn.wa{width:36px;height:36px;padding:0;border-radius:12px}
+.nav .btn.fb svg,.nav .btn.ig svg,.nav .btn.wa svg{width:18px;height:18px}
 .btn.fb{background:#1877f2;direction:ltr;padding:.4rem 1rem;font-size:var(--fs-sm);box-shadow:0 8px 16px -6px rgb(24 119 242 / .6)}
 .btn.fb:hover{background:#0f63d4}
+.btn.wa{background:#25d366;direction:ltr;padding:.4rem 1rem;font-size:var(--fs-sm);box-shadow:0 8px 16px -6px rgb(37 211 102 / .6)}
+.btn.wa:hover{background:#1ebe5a}
+.btn.ig{background:linear-gradient(45deg,#f09433,#dc2743 55%,#bc1888);direction:ltr;padding:.4rem 1rem;font-size:var(--fs-sm);box-shadow:0 8px 16px -6px rgb(220 39 67 / .55)}
+.btn.ig:hover{background:linear-gradient(45deg,#e08320,#c71f38 55%,#a8137a)}
 html[data-theme="light"]{background:#f8fafc}
 html[data-theme="dark"]{background:#1c1917}
 body{position:relative;overflow-x:hidden}
@@ -460,9 +467,12 @@ footer a{color:var(--brand-600);font-weight:600}
     <span class="logo" lang="en">Clinic</span>
   </a>
   <div class="row" style="gap:.5rem">
-    <a class="btn btn--sm fb" href="#" data-link="facebook" target="_blank" rel="noopener">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg>
-      Facebook</a>
+    <a class="btn btn--sm fb" aria-label="Facebook" title="Facebook" href="#" data-link="facebook" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.56 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99A10 10 0 0 0 22 12z"/></svg></a>
+    <a class="btn btn--sm ig" aria-label="Instagram" title="Instagram" href="#" data-link="instagram" data-needs="instagram" target="_blank" rel="noopener" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+    <a class="btn btn--sm wa" aria-label="WhatsApp" title="WhatsApp" href="#" data-link="whatsapp" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35zM12.05 21.8a9.9 9.9 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88a9.82 9.82 0 0 1 6.99 2.9 9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.89 9.88zM20.52 3.45A11.8 11.8 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.46z"/></svg></a>
     <button class="btn btn--soft btn--sm" id="theme" type="button" aria-label="تفعيل الوضع الليلي" title="تفعيل الوضع الليلي"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
         <path class="moon" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
         <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2 M12 20v2 M4.93 4.93l1.41 1.41 M17.66 17.66l1.41 1.41 M2 12h2 M20 12h2 M6.34 17.66l-1.41 1.41 M19.07 4.93l-1.41 1.41"/></g>
@@ -474,7 +484,7 @@ footer a{color:var(--brand-600);font-weight:600}
 <div class="hero">
   <div>
     <h1>أدِر عيادتك من مكان واحد</h1>
-    <p>نظّم المواعيد وملفات المرضى والفواتير من جهاز الاستقبال. ويمكن لفريق العيادة العمل على نفس السجلات من متصفح كل جهاز عبر شبكة العيادة.</p>
+    <p>نظّم المواعيد وملفات المرضى والفواتير في برنامج واحد على جهاز الاستقبال، وافتح البرنامج نفسه على باقي أجهزة العيادة من المتصفح عبر شبكة العيادة.</p>
     <div class="row row--wrap" style="gap:.75rem">
       <a class="btn btn--primary btn--lg cta" href="https://github.com/aa-systems346/AA-clinic/releases/download/v1.0.0/AA.Clinic.Setup.1.0.0.exe" download data-link="setup">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 21h16"/></svg>
@@ -520,7 +530,7 @@ footer a{color:var(--brand-600);font-weight:600}
 
 <!-- ============ 4) التنزيل ودليل التشغيل والشبكة المحلية ============ -->
 <section id="downloads">
-  <h2>التحميلات</h2>
+  <h2>التحميل والدليل</h2>
   <div class="grid grid--3 feat">
     <div class="card card--hover">
       <span class="badge badge--brand">الأساسي</span>
@@ -530,8 +540,8 @@ footer a{color:var(--brand-600);font-weight:600}
     </div>
     <div class="card card--hover">
       <span class="badge badge--warning">للشبكة المحلية</span>
-      <h3>الشبكة من داخل البرنامج</h3>
-      <p>شغّل أو أوقف وضع الشبكة من داخل AA Clinic. لا يوجد ملف سيرفر منفصل للتنزيل.</p>
+      <h3>الشبكة المحلية</h3>
+      <p>شغّل أو أوقف وضع الشبكة المحلية من داخل <bdi dir="ltr">AA Clinic</bdi>.</p>
       <a class="btn btn--soft btn--sm" href="user-guide.html#network">خطوات ربط الأجهزة</a>
     </div>
     <div class="card card--hover">
@@ -583,7 +593,7 @@ footer a{color:var(--brand-600);font-weight:600}
 </section>
 
 <!-- ============ 7) أسفل الصفحة: الدعم ============ -->
-<footer>للدعم والاستفسار: <a href="#" data-link="whatsapp" lang="en" dir="ltr">WhatsApp</a> أو <a href="#" data-link="facebook" target="_blank" rel="noopener">Facebook</a></footer>
+<footer>للدعم والاستفسار: <a href="#" data-link="whatsapp" lang="en" dir="ltr">WhatsApp</a> أو <a href="#" data-link="facebook" target="_blank" rel="noopener">Facebook</a><span data-needs="instagram" hidden> أو <a href="#" data-link="instagram" target="_blank" rel="noopener">Instagram</a></span></footer>
 </div>
 <script>
 (function(){
@@ -603,6 +613,7 @@ footer a{color:var(--brand-600);font-weight:600}
       if(releaseUrl) a.href=releaseUrl;
     } else if(window.LINKS[key]) a.href=window.LINKS[key];
   });
+  document.querySelectorAll('[data-needs]').forEach(function(e){e.hidden=!window.LINKS[e.dataset.needs]});
   btn.addEventListener('click',function(){var d=root.getAttribute('data-theme')!=='dark';set(d);try{localStorage.setItem('aa-theme',d?'dark':'light')}catch(e){}});
 })();
 </script>
