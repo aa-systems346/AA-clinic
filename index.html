@@ -7,8 +7,8 @@
      • الروابط ورقم الإصدار الاحتياطي : الصندوق window.LINKS تحت.
        (زر التحميل والإصدار يتحدّثان تلقائيًا من آخر Release منشور على GitHub،
         والرابط الموجود هنا لا يُستخدم إلا لو تعذّر الاتصال بـ GitHub.)
-     • صور البرنامج : shot-dashboard.webp و shot-appointments.webp و shot-invoices.webp
-       بجانب هذا الملف. لو غيّرت صورة، غيّر اسمها (مثلًا shot-dashboard-2.webp) وعدّل
+     • صور البرنامج : كل ملفات shot-*-125.webp بجانب هذا الملف (ارفعها كلها معه).
+       لو غيّرت صورة، غيّر اسمها (مثلًا shot-dashboard-2.webp) وعدّل
        الاسم هنا، حتى لا يعرض المتصفح النسخة القديمة من الذاكرة.
      • أي نص عربي : عدّله مباشرة بين الوسوم.
      • بعد أي تعديل : ارفع الملف على GitHub بنفس الاسم. الصفحة تكتشف وحدها
@@ -16,12 +16,12 @@
      ================================================================ -->
 <script>
 window.LINKS = {
-  setup:    "https://github.com/aa-systems346/AA-clinic/releases/download/v1.2.3/AA.Clinic.Setup.1.2.3.exe",
+  setup:    "https://github.com/aa-systems346/AA-clinic/releases/download/v1.2.4/AA.Clinic.Setup.1.2.4.exe",
   guide:    "user-guide.html",
   facebook: "https://www.facebook.com/share/1FNBX4NZNc/?mibextid=wwXIfr",
   instagram: "https://www.instagram.com/aa_systems?bqrl=bWEwbDRiMnQzY21n",
   whatsapp: "https://wa.me/201153339959",
-  version:  "1.2.3"
+  version:  "1.2.5"
 };
 (function(){ // يحدد الوضع قبل الرسم لتفادي وميض الألوان
   var t=null;try{t=localStorage.getItem('aa-theme')}catch(e){}
@@ -123,6 +123,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .btn--line:hover{background:transparent;box-shadow:inset 0 0 0 1px var(--ink)}
 .btn--sm{padding:.5rem 1.1rem;font-size:.9rem;border-radius:8px}
 .btn svg{width:1.15rem;height:1.15rem}
+.top__in{gap:1rem}.links{gap:1.05rem;margin-inline-start:0}.links a{font-size:.88rem;white-space:nowrap}.links a.guide{padding-inline:.8rem}
+@media(max-width:1180px){.links{gap:.9rem}.top .btn--sm{display:none}}
 @media(max-width:900px){.links{display:none}}
 @media(max-width:520px){.top__in{gap:.75rem}.brand b{font-size:1.1rem}.brand img{height:36px;width:36px}.tools .btn{display:none}.ico{width:2.1rem;height:2.1rem}.ico--dl{display:inline-grid;background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}.tools{gap:.4rem}}
 
@@ -146,8 +148,7 @@ details p{line-height:2}
 /* ---------- المقطع الأول ---------- */
 .hero{padding-block:clamp(1.8rem,4.5vw,3.4rem) clamp(2rem,4vw,3.2rem)}
 .hero__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.8rem,4vw,3.5rem);align-items:center}
-.eyebrow{display:flex;align-items:center;gap:.8rem;font-size:.85rem;color:var(--muted);margin-bottom:1.1rem;font-weight:500}
-.eyebrow::before{content:"";width:2rem;height:1px;background:var(--brass)}
+.eyebrow{font-size:.9rem;color:var(--muted);margin-bottom:1.1rem;font-weight:500}
 .eyebrow b{color:var(--hl);font-weight:600}
 h1{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.4;font-weight:600;letter-spacing:-.01em;margin-bottom:1rem;text-wrap:balance}
 h1 em{font-style:normal;color:var(--brand)}
@@ -186,8 +187,7 @@ h1 em{font-style:normal;color:var(--brand)}
 /* ---------- عناوين الأقسام ---------- */
 section{padding-block:clamp(3rem,7vw,5.5rem)}
 .sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:1.2rem 3rem;align-items:end;margin-bottom:clamp(1.8rem,4vw,2.8rem)}
-.tag{display:flex;align-items:center;gap:.7rem;font-size:.85rem;color:var(--hl);font-weight:600;margin-bottom:.7rem}
-.tag::before{content:"";width:1.6rem;height:2px;background:var(--hl);border-radius:2px}
+.tag{font-size:.9rem;color:var(--hl);font-weight:700;margin-bottom:.45rem}
 h2{font-size:clamp(1.55rem,2.8vw,2.25rem);line-height:1.45;font-weight:600;letter-spacing:-.008em;text-wrap:balance}
 .sec-head p{color:var(--ink-2);max-width:36em;font-size:.97rem}
 .sec-head a{text-underline-offset:3px;text-decoration-color:var(--hl)}
@@ -220,6 +220,44 @@ h2{font-size:clamp(1.55rem,2.8vw,2.25rem);line-height:1.45;font-weight:600;lette
   .cap{display:block!important}
 }
 .cap{display:none;margin-top:.9rem;font-size:.9rem;color:var(--ink-2)}
+.show[hidden]{display:none}
+.stage .shots img{cursor:zoom-in;pointer-events:none}
+.stage .shots img.on{pointer-events:auto}
+.stage .shots img.paper{object-fit:contain;padding:1rem}
+.hero__shot img{cursor:zoom-in}
+.seg{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+.seg button{padding:.5rem 1.2rem;border:1px solid var(--line);border-radius:99px;font-family:var(--font-2);font-weight:600;font-size:.94rem;color:var(--ink-2);transition:border-color .2s,background .2s,color .2s}
+.seg button:hover{border-color:var(--ink);color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-fg)}
+.enlarge{display:inline-flex;align-items:center;gap:.45rem;margin-top:.8rem;font-size:.86rem;color:var(--muted);transition:color .2s}
+.enlarge:hover{color:var(--ink)}
+@media(max-width:520px){.seg{display:grid;grid-template-columns:1fr 1fr}.seg button{padding:.5rem .4rem;font-size:.86rem}}
+
+/* ---------- التخصصات ---------- */
+.specs{padding-top:0}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem 1.25rem}
+.card__shot{display:block;width:100%;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);cursor:zoom-in;transition:transform .25s,box-shadow .25s}
+.card__shot:hover{transform:translateY(-3px);box-shadow:var(--frame-shadow)}
+.card__shot img{width:100%;aspect-ratio:2200/1500;object-fit:cover;object-position:top}
+.card h3{margin-top:.8rem;font-family:var(--font-2);font-size:1.05rem;font-weight:700}
+.card p{font-size:.9rem;color:var(--ink-2);line-height:1.75}
+.specs__more{margin-top:1.6rem;font-size:.92rem;color:var(--muted)}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.cards{grid-template-columns:1fr}}
+
+/* ---------- تكبير الصور ---------- */
+html.zoomed{overflow:hidden}
+.zoom{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#06110f;color:#e9f0ec}
+.zoom[open]{display:flex;flex-direction:column}
+.zoom::backdrop{background:rgba(3,10,9,.9)}
+.zoom__bar{flex:none;display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;border-bottom:1px solid rgba(255,255,255,.12)}
+.zoom__bar p{flex:1;min-width:0;font-size:.88rem;line-height:1.7;color:#c9d6d0}
+.zoom__close{flex:none;width:2.4rem;height:2.4rem;border:1px solid rgba(255,255,255,.35);border-radius:50%;color:#fff;font-size:1rem}
+.zoom__close:hover{background:#fff;color:#06110f}
+.zoom__body{flex:1;min-height:0;overflow:auto;display:flex;padding:.75rem}
+.zoom__body img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+.zoom.is-big .zoom__body img{max-width:none;max-height:none;width:max(1700px,100%);flex:none;cursor:zoom-out}
+.zoom.is-big.is-paper .zoom__body img{width:min(902px,max(700px,100%))}
 
 /* ---------- رحلة المريض ---------- */
 .flow{background:var(--paper-2);border-block:1px solid var(--line-2)}
@@ -285,7 +323,7 @@ h2{font-size:clamp(1.55rem,2.8vw,2.25rem);line-height:1.45;font-weight:600;lette
 /* ---------- الخصوصية ---------- */
 .dark{background:var(--deep);color:#e9f0ec;position:relative;overflow:hidden}
 .dark::after{content:"AA";position:absolute;inset-inline-start:-2rem;bottom:-6rem;font-size:clamp(12rem,28vw,24rem);font-weight:700;line-height:1;color:#fff;opacity:.035;pointer-events:none;direction:ltr;letter-spacing:-.05em}
-.dark .tag{color:#e6c26e}.dark .tag::before{background:#e6c26e}
+.dark .tag{color:#e6c26e}
 .dark h2{font-size:clamp(1.7rem,3.6vw,2.8rem);max-width:17em;line-height:1.4}
 .dark .pts{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(2rem,4vw,3rem);border-top:1px solid rgba(255,255,255,.18)}
 .pt{padding:1.5rem 0 0;padding-inline-end:2rem}
@@ -352,6 +390,7 @@ footer{border-top:1px solid var(--line);padding-block:2.2rem 2.6rem}
     <nav class="links" aria-label="أقسام الصفحة">
       <a class="guide" href="user-guide.html" data-link="guide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v14H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 0 2 2h14"/></svg>دليل الاستخدام</a>
       <a href="#inside">داخل البرنامج</a>
+      <a href="#specialties">التخصصات</a>
       <a href="#flow">رحلة المريض</a>
       <a href="#features">المميزات</a>
       <a href="#download">التحميل</a>
@@ -386,18 +425,18 @@ footer{border-top:1px solid var(--line);padding-block:2.2rem 2.6rem}
       <h1>من الحجز إلى التحصيل، في برنامج واحد <em>داخل عيادتك</em></h1>
       <p class="lead">يدير المواعيد وملفات المرضى والفواتير على جهاز الاستقبال دون حاجة إلى إنترنت، وتفتحه باقي أجهزة العيادة من المتصفح عبر الشبكة المحلية.</p>
       <div class="cta">
-        <a class="btn btn--lg" href="https://github.com/aa-systems346/AA-clinic/releases/download/v1.2.3/AA.Clinic.Setup.1.2.3.exe" data-link="setup" download>
+        <a class="btn btn--lg" href="https://github.com/aa-systems346/AA-clinic/releases/download/v1.2.4/AA.Clinic.Setup.1.2.4.exe" data-link="setup" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
           تحميل البرنامج</a>
         <a class="btn btn--lg btn--line" href="#inside">شاهد البرنامج</a>
       </div>
       <p class="trial num"><b>جرّبه 14 يومًا مجانًا</b> بكامل المزايا</p>
-      <p class="meta num"><span>ويندوز 10 أو 11، 64 بت</span><span>الإصدار <b data-text="version">1.2.3</b></span><span><a href="user-guide.html" data-link="guide">دليل الاستخدام</a></span></p>
+      <p class="meta num"><span>ويندوز 10 أو 11، 64 بت</span><span>الإصدار <b data-text="version">1.2.5</b></span><span><a href="user-guide.html" data-link="guide">دليل الاستخدام</a></span></p>
     </div>
     <figure class="hero__shot">
       <div class="frame">
         <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>AA Clinic</span></div>
-        <img src="shot-dashboard.webp" width="2200" height="1500" alt="لوحة التحكم في AA Clinic: مرضى اليوم والمواعيد والإيرادات، وقائمة المرضى بحالة كل كشف ورقم دوره، والتسويات المتأخرة" fetchpriority="high">
+        <img src="shot-dashboard-125.webp" width="2200" height="1500" data-zoom alt="لوحة التحكم في AA Clinic: مرضى اليوم والمواعيد والإيرادات، وقائمة المرضى بحالة كل كشف ورقم دوره، والتسويات المتأخرة" fetchpriority="high">
       </div>
     </figure>
   </div>
@@ -418,32 +457,163 @@ footer{border-top:1px solid var(--line);padding-block:2.2rem 2.6rem}
   <div class="wrap">
     <div class="sec-head">
       <div><p class="tag">داخل البرنامج</p><h2>لقطات حقيقية من البرنامج</h2></div>
-      <p>ببيانات تجريبية، من الإصدار الحالي. هذه ثلاث شاشات من عدة شاشات، وتجد شرح باقيها في <a href="user-guide.html" data-link="guide">دليل الاستخدام</a>.</p>
+      <p>من البرنامج نفسه ببيانات تجريبية. اختر القسم ثم الشاشة، واضغط على الصورة لتكبيرها. وتجد شرح كل شاشة في <a href="user-guide.html" data-link="guide">دليل الاستخدام</a>.</p>
     </div>
-    <div class="show">
-      <div class="tabs" role="tablist" aria-label="شاشات البرنامج">
-        <button class="tab" role="tab" id="tab-1" aria-controls="shots" aria-selected="true" data-i="0" data-cap="مرضى اليوم ومواعيده وإيراداته ومستحقاته ومتأخراته، وقائمة المرضى بحالة كل كشف ورقم دوره، والتسويات المتأخرة.">
+    <div class="seg" role="group" aria-label="أقسام اللقطات">
+      <button type="button" data-group="reception" aria-pressed="true">الاستقبال والمواعيد</button>
+      <button type="button" data-group="doctor" aria-pressed="false">الطبيب والروشتة</button>
+      <button type="button" data-group="accounts" aria-pressed="false">الحسابات</button>
+      <button type="button" data-group="admin" aria-pressed="false">الإدارة</button>
+    </div>
+    <div class="show" id="show-reception">
+      <div class="tabs" role="tablist" aria-label="الاستقبال والمواعيد">
+        <button class="tab" role="tab" id="tab-reception-0" aria-controls="shots-reception" aria-selected="true" data-cap="مرضى اليوم ومواعيده وإيراداته، وحالة كل مريض ورقم دوره وما ينقصه من فاتورة أو دفعة، والتسويات المتأخرة على الشركات.">
           <h3><small class="num">01</small>لوحة التحكم</h3>
-          <p>مرضى اليوم ومواعيده وإيراداته ومستحقاته ومتأخراته، وقائمة المرضى بحالة كل كشف ورقم دوره، والتسويات المتأخرة.</p></button>
-        <button class="tab" role="tab" id="tab-2" aria-controls="shots" aria-selected="false" tabindex="-1" data-i="1" data-cap="جدول اليوم لكل طبيب: الخانات المتاحة والمحجوزة، وحالة كل مريض من الحجز حتى بدء الكشف.">
-          <h3><small class="num">02</small>جدول المواعيد</h3>
-          <p>جدول اليوم لكل طبيب: الخانات المتاحة والمحجوزة، وحالة كل مريض من الحجز حتى بدء الكشف.</p></button>
-        <button class="tab" role="tab" id="tab-3" aria-controls="shots" aria-selected="false" tabindex="-1" data-i="2" data-cap="فاتورة لكل زيارة بحالتها: مدفوع أو مدفوع جزئيًا أو غير مدفوع، مع تسجيل الدفعات وطباعة الفاتورة.">
-          <h3><small class="num">03</small>الفواتير</h3>
-          <p>فاتورة لكل زيارة بحالتها: مدفوع أو مدفوع جزئيًا أو غير مدفوع، مع تسجيل الدفعات وطباعة الفاتورة.</p></button>
+          <p>مرضى اليوم ومواعيده وإيراداته، وحالة كل مريض ورقم دوره وما ينقصه من فاتورة أو دفعة، والتسويات المتأخرة على الشركات.</p></button>
+        <button class="tab" role="tab" id="tab-reception-1" aria-controls="shots-reception" aria-selected="false" tabindex="-1" data-cap="التقويم على الجانب وعمود لكل طبيب: الخانات المحجوزة بحالتها، والخانات المتاحة للحجز.">
+          <h3><small class="num">02</small>جدول اليوم</h3>
+          <p>التقويم على الجانب وعمود لكل طبيب: الخانات المحجوزة بحالتها، والخانات المتاحة للحجز.</p></button>
+        <button class="tab" role="tab" id="tab-reception-2" aria-controls="shots-reception" aria-selected="false" tabindex="-1" data-cap="ضغطة على خانة متاحة تفتح الحجز بالطبيب والوقت، فيبقى اختيار المريض والخدمة.">
+          <h3><small class="num">03</small>الحجز من الخانة</h3>
+          <p>ضغطة على خانة متاحة تفتح الحجز بالطبيب والوقت، فيبقى اختيار المريض والخدمة.</p></button>
+        <button class="tab" role="tab" id="tab-reception-3" aria-controls="shots-reception" aria-selected="false" tabindex="-1" data-cap="البيانات والحساسية والأمراض المزمنة والزيارات والسجلات الطبية في شاشة واحدة.">
+          <h3><small class="num">04</small>ملف المريض</h3>
+          <p>البيانات والحساسية والأمراض المزمنة والزيارات والسجلات الطبية في شاشة واحدة.</p></button>
       </div>
       <div class="stage">
         <div class="frame">
           <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>AA Clinic</span></div>
-          <div class="shots" id="shots" role="tabpanel" aria-labelledby="tab-1">
-            <img class="on" src="shot-dashboard.webp" width="2200" height="1500" alt="لوحة التحكم في AA Clinic" loading="lazy">
-            <img src="shot-appointments.webp" width="2200" height="1500" alt="جدول مواعيد اليوم لكل طبيب في AA Clinic" loading="lazy">
-            <img src="shot-invoices.webp" width="2200" height="1500" alt="قائمة الفواتير وحالات الدفع في AA Clinic" loading="lazy">
+          <div class="shots" id="shots-reception" role="tabpanel" aria-labelledby="tab-reception-0">
+            <img class="on" src="shot-dashboard-125.webp" width="2200" height="1500" data-zoom alt="لوحة التحكم في AA Clinic" loading="lazy">
+            <img src="shot-schedule-125.webp" width="2200" height="1500" data-zoom alt="جدول اليوم في AA Clinic" loading="lazy">
+            <img src="shot-booking-125.webp" width="2200" height="1500" data-zoom alt="الحجز من الخانة في AA Clinic" loading="lazy">
+            <img src="shot-patient-125.webp" width="2200" height="1500" data-zoom alt="ملف المريض في AA Clinic" loading="lazy">
           </div>
         </div>
-        <p class="cap" id="cap" aria-hidden="true"></p>
+        <p class="cap" aria-hidden="true"></p>
+        <button type="button" class="enlarge" data-open-zoom><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>تكبير الصورة</button>
       </div>
     </div>
+    <div class="show" id="show-doctor" hidden>
+      <div class="tabs" role="tablist" aria-label="الطبيب والروشتة">
+        <button class="tab" role="tab" id="tab-doctor-0" aria-controls="shots-doctor" aria-selected="true" data-cap="اقتراحات من قائمة أدوية جاهزة من أول حرف، بالاسم والشكل والتركيز، وتكرار آخر روشتة بضغطة.">
+          <h3><small class="num">01</small>كتابة الروشتة</h3>
+          <p>اقتراحات من قائمة أدوية جاهزة من أول حرف، بالاسم والشكل والتركيز، وتكرار آخر روشتة بضغطة.</p></button>
+        <button class="tab" role="tab" id="tab-doctor-1" aria-controls="shots-doctor" aria-selected="false" tabindex="-1" data-cap="أثناء كتابة الدواء يذكّر البرنامج الطبيب بحساسية المريض المسجلة منه أو من عائلته.">
+          <h3><small class="num">02</small>تنبيه الحساسية</h3>
+          <p>أثناء كتابة الدواء يذكّر البرنامج الطبيب بحساسية المريض المسجلة منه أو من عائلته.</p></button>
+        <button class="tab" role="tab" id="tab-doctor-2" aria-controls="shots-doctor" aria-selected="false" tabindex="-1" data-cap="باسم العيادة وشعارها، وبيانات المريض والأدوية وطريقة استخدامها، ومكان توقيع الطبيب.">
+          <h3><small class="num">03</small>الروشتة المطبوعة</h3>
+          <p>باسم العيادة وشعارها، وبيانات المريض والأدوية وطريقة استخدامها، ومكان توقيع الطبيب.</p></button>
+        <button class="tab" role="tab" id="tab-doctor-3" aria-controls="shots-doctor" aria-selected="false" tabindex="-1" data-cap="كل روشتة سابقة بتاريخها وطبيبها، ومعاينتها وطباعتها من ملف المريض.">
+          <h3><small class="num">04</small>الروشتات القديمة</h3>
+          <p>كل روشتة سابقة بتاريخها وطبيبها، ومعاينتها وطباعتها من ملف المريض.</p></button>
+        <button class="tab" role="tab" id="tab-doctor-4" aria-controls="shots-doctor" aria-selected="false" tabindex="-1" data-cap="المواعيد والزيارات والروشتات بترتيب حدوثها، والوصول إلى سجل كل زيارة.">
+          <h3><small class="num">05</small>الجدول الزمني</h3>
+          <p>المواعيد والزيارات والروشتات بترتيب حدوثها، والوصول إلى سجل كل زيارة.</p></button>
+      </div>
+      <div class="stage">
+        <div class="frame">
+          <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>AA Clinic</span></div>
+          <div class="shots" id="shots-doctor" role="tabpanel" aria-labelledby="tab-doctor-0">
+            <img class="on" src="shot-rx-list-125.webp" width="2200" height="1500" data-zoom alt="كتابة الروشتة في AA Clinic" loading="lazy">
+            <img src="shot-rx-allergy-125.webp" width="2200" height="1500" data-zoom alt="تنبيه الحساسية في AA Clinic" loading="lazy">
+            <img class="paper" src="shot-rx-paper-125.webp" width="902" height="1121" data-zoom alt="الروشتة المطبوعة في AA Clinic" loading="lazy">
+            <img src="shot-patient-rx-125.webp" width="2200" height="1500" data-zoom alt="الروشتات القديمة في AA Clinic" loading="lazy">
+            <img src="shot-patient-timeline-125.webp" width="2200" height="1500" data-zoom alt="الجدول الزمني في AA Clinic" loading="lazy">
+          </div>
+        </div>
+        <p class="cap" aria-hidden="true"></p>
+        <button type="button" class="enlarge" data-open-zoom><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>تكبير الصورة</button>
+      </div>
+    </div>
+    <div class="show" id="show-accounts" hidden>
+      <div class="tabs" role="tablist" aria-label="الحسابات">
+        <button class="tab" role="tab" id="tab-accounts-0" aria-controls="shots-accounts" aria-selected="true" data-cap="كل فاتورة بحالتها والمتبقي على المريض، مع تسجيل الدفعات والطباعة.">
+          <h3><small class="num">01</small>الفواتير</h3>
+          <p>كل فاتورة بحالتها والمتبقي على المريض، مع تسجيل الدفعات والطباعة.</p></button>
+        <button class="tab" role="tab" id="tab-accounts-1" aria-controls="shots-accounts" aria-selected="false" tabindex="-1" data-cap="ما على شركات التأمين والجهات المتعاقدة لكل فترة، ورد الشركة والدفعات وتاريخ الاستحقاق.">
+          <h3><small class="num">02</small>التسويات</h3>
+          <p>ما على شركات التأمين والجهات المتعاقدة لكل فترة، ورد الشركة والدفعات وتاريخ الاستحقاق.</p></button>
+        <button class="tab" role="tab" id="tab-accounts-2" aria-controls="shots-accounts" aria-selected="false" tabindex="-1" data-cap="المحصّل وقيمة الفواتير والمتبقي وصافي الربح للفترة التي تختارها.">
+          <h3><small class="num">03</small>التقارير المالية</h3>
+          <p>المحصّل وقيمة الفواتير والمتبقي وصافي الربح للفترة التي تختارها.</p></button>
+      </div>
+      <div class="stage">
+        <div class="frame">
+          <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>AA Clinic</span></div>
+          <div class="shots" id="shots-accounts" role="tabpanel" aria-labelledby="tab-accounts-0">
+            <img class="on" src="shot-invoices-125.webp" width="2200" height="1500" data-zoom alt="الفواتير في AA Clinic" loading="lazy">
+            <img src="shot-settlements-125.webp" width="2200" height="1500" data-zoom alt="التسويات في AA Clinic" loading="lazy">
+            <img src="shot-reports-125.webp" width="2200" height="1500" data-zoom alt="التقارير المالية في AA Clinic" loading="lazy">
+          </div>
+        </div>
+        <p class="cap" aria-hidden="true"></p>
+        <button type="button" class="enlarge" data-open-zoom><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>تكبير الصورة</button>
+      </div>
+    </div>
+    <div class="show" id="show-admin" hidden>
+      <div class="tabs" role="tablist" aria-label="الإدارة">
+        <button class="tab" role="tab" id="tab-admin-0" aria-controls="shots-admin" aria-selected="true" data-cap="حساب لكل موظف وطبيب بدوره، مع تعديله أو تعطيله.">
+          <h3><small class="num">01</small>المستخدمون</h3>
+          <p>حساب لكل موظف وطبيب بدوره، مع تعديله أو تعطيله.</p></button>
+        <button class="tab" role="tab" id="tab-admin-1" aria-controls="shots-admin" aria-selected="false" tabindex="-1" data-cap="كل صلاحية مكتوبة بجملة واضحة، تمنحها للدور أو تسحبها منه بضغطة.">
+          <h3><small class="num">02</small>الأدوار والصلاحيات</h3>
+          <p>كل صلاحية مكتوبة بجملة واضحة، تمنحها للدور أو تسحبها منه بضغطة.</p></button>
+        <button class="tab" role="tab" id="tab-admin-2" aria-controls="shots-admin" aria-selected="false" tabindex="-1" data-cap="التخصصات وخدمات كل منها وأسعارها، وسياسة الاستشارة لكل تخصص.">
+          <h3><small class="num">03</small>الخدمات والتخصصات</h3>
+          <p>التخصصات وخدمات كل منها وأسعارها، وسياسة الاستشارة لكل تخصص.</p></button>
+      </div>
+      <div class="stage">
+        <div class="frame">
+          <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span>AA Clinic</span></div>
+          <div class="shots" id="shots-admin" role="tabpanel" aria-labelledby="tab-admin-0">
+            <img class="on" src="shot-users-125.webp" width="2200" height="1500" data-zoom alt="المستخدمون في AA Clinic" loading="lazy">
+            <img src="shot-roles-125.webp" width="2200" height="1500" data-zoom alt="الأدوار والصلاحيات في AA Clinic" loading="lazy">
+            <img src="shot-catalog-125.webp" width="2200" height="1500" data-zoom alt="الخدمات والتخصصات في AA Clinic" loading="lazy">
+          </div>
+        </div>
+        <p class="cap" aria-hidden="true"></p>
+        <button type="button" class="enlarge" data-open-zoom><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>تكبير الصورة</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ التخصصات ============ -->
+<section id="specialties" class="specs">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><p class="tag">التخصصات</p><h2>شاشة كشف مصممة لكل تخصص</h2></div>
+      <p>لكل تخصص تبويبه الخاص وسط تبويبات الكشف: الشكوى والفحص والتشخيص والروشتة وطلب الفحوصات. اضغط على أي شاشة لتراها بالحجم الكامل.</p>
+    </div>
+    <ul class="cards">
+      <li class="card">
+        <button type="button" class="card__shot" data-open-zoom aria-label="تكبير شاشة الأسنان"><img src="shot-dental-125.webp" width="2200" height="1500" data-zoom alt="شاشة كشف الأسنان في AA Clinic" loading="lazy"></button>
+        <h3>الأسنان</h3><p>مخطط أسنان تفاعلي، وإجراءات لكل سن، وخطة علاج.</p>
+      </li>
+      <li class="card">
+        <button type="button" class="card__shot" data-open-zoom aria-label="تكبير شاشة النساء والتوليد"><img src="shot-obgyn-125.webp" width="2200" height="1500" data-zoom alt="شاشة كشف النساء والتوليد في AA Clinic" loading="lazy"></button>
+        <h3>النساء والتوليد</h3><p>عمر الحمل وموعد الولادة، ومتابعة الحمل والسونار.</p>
+      </li>
+      <li class="card">
+        <button type="button" class="card__shot" data-open-zoom aria-label="تكبير شاشة العلاج الطبيعي"><img src="shot-physio-125.webp" width="2200" height="1500" data-zoom alt="شاشة كشف العلاج الطبيعي في AA Clinic" loading="lazy"></button>
+        <h3>العلاج الطبيعي</h3><p>خريطة الجسم بالأعراض والقياسات، وخطة الجلسات.</p>
+      </li>
+      <li class="card">
+        <button type="button" class="card__shot" data-open-zoom aria-label="تكبير شاشة الأطفال"><img src="shot-pediatrics-125.webp" width="2200" height="1500" data-zoom alt="شاشة كشف الأطفال في AA Clinic" loading="lazy"></button>
+        <h3>الأطفال</h3><p>منحنيات النمو، والتطعيمات، ومراحل التطور.</p>
+      </li>
+      <li class="card">
+        <button type="button" class="card__shot" data-open-zoom aria-label="تكبير شاشة العيون"><img src="shot-eye-125.webp" width="2200" height="1500" data-zoom alt="شاشة كشف العيون في AA Clinic" loading="lazy"></button>
+        <h3>العيون</h3><p>حدة الإبصار ومقاس النظارة، ورسومات للعين وقاعها.</p>
+      </li>
+      <li class="card">
+        <button type="button" class="card__shot" data-open-zoom aria-label="تكبير شاشة العظام"><img src="shot-ortho-125.webp" width="2200" height="1500" data-zoom alt="شاشة كشف العظام في AA Clinic" loading="lazy"></button>
+        <h3>العظام</h3><p>هيكل تفاعلي، ومدى حركة المفاصل، ومتابعة الكسور.</p>
+      </li>
+    </ul>
+    <p class="specs__more">وللطب العام والباطنة، والمخ والأعصاب، والتجميل والليزر قوالبها أيضًا.</p>
   </div>
 </section>
 
@@ -491,7 +661,7 @@ footer{border-top:1px solid var(--line);padding-block:2.2rem 2.6rem}
         <dl>
           <div class="row"><dt>ملف المريض</dt><dd>البيانات والتاريخ المرضي والحساسية والزيارات والفواتير والمرفقات في شاشة واحدة.</dd></div>
           <div class="row"><dt>قوالب التخصصات</dt><dd>عام، أسنان، أطفال، علاج طبيعي، عيون، تجميل وليزر، نساء وتوليد، مخ وأعصاب، وعظام.</dd></div>
-          <div class="row"><dt>روشتة وطلب فحوصات</dt><dd>كتابة الأدوية وطلب التحاليل والأشعة، وطباعة كل منهما بنموذج جاهز.</dd></div>
+          <div class="row"><dt>روشتة وطلب فحوصات</dt><dd>كتابة الأدوية باقتراحات من قائمة جاهزة، مع تذكير بالحساسية المسجلة، وطلب التحاليل والأشعة، وطباعة كل منهما بنموذج جاهز.</dd></div>
           <div class="row"><dt>مخطط الأسنان</dt><dd>مخطط تفاعلي بترقيم FDI للأسنان الدائمة واللبنية والمختلطة، مع تسجيل الإجراءات لكل سن.</dd></div>
         </dl>
       </article>
@@ -505,6 +675,7 @@ footer{border-top:1px solid var(--line);padding-block:2.2rem 2.6rem}
           <div class="row"><dt>تأمين وعقود وشركات</dt><dd>شركات التأمين والنقابات والجهات المتعاقدة بنسب تغطية وخصومات ومطالبات وتسويات.</dd></div>
           <div class="row"><dt>المتأخرات</dt><dd>تقسيم تلقائي إلى 0-30 و31-60 و61-90 وأكثر من 90 يومًا.</dd></div>
           <div class="row"><dt>الرواتب ونسب الأطباء</dt><dd>رواتب ومكافآت وخصومات، ونسبة الطبيب تُحسب من الخدمات المحددة فقط.</dd></div>
+          <div class="row"><dt>المصروفات وصافي الربح</dt><dd>تسجيل مصروفات العيادة، وتقرير بالمحصّل وصافي الربح بعد مستحقات الأطباء والمرتبات والمصروفات.</dd></div>
         </dl>
       </article>
       <article class="group">
@@ -517,7 +688,7 @@ footer{border-top:1px solid var(--line);padding-block:2.2rem 2.6rem}
           <div class="row"><dt>سجل تدقيق</dt><dd>كل عملية حساسة مسجلة: من نفذها ومتى وما الذي تغير.</dd></div>
           <div class="row"><dt>نسخ احتياطي تلقائي</dt><dd>نسخة يومية في مجلد تختاره، مع تحديد عدد النسخ المحفوظة، واستعادة البيانات من أي نسخة.</dd></div>
           <div class="row"><dt>حسابات قابلة للاسترجاع</dt><dd>يعيد المدير تعيين كلمة مرور أي موظف، ويختار الموظف كلمة جديدة خاصة به.</dd></div>
-          <div class="row"><dt>هوية العيادة</dt><dd>اسمها وشعارها، بالعربية أو الإنجليزية، في الوضع الفاتح أو الليلي.</dd></div>
+          <div class="row"><dt>هوية العيادة</dt><dd>اسمها وشعارها في البرنامج وعلى الأوراق المطبوعة، بالعربية أو الإنجليزية، في الوضع الفاتح أو الليلي.</dd></div>
         </dl>
       </article>
     </div>
@@ -565,9 +736,9 @@ footer{border-top:1px solid var(--line);padding-block:2.2rem 2.6rem}
         <h2>حمّل AA Clinic وجرّبه 14 يومًا مجانًا</h2>
         <p>جرّبه 14 يومًا مجانًا بكامل المزايا، وتبقى بياناتك كما هي عند الترقية إلى الإصدار الأحدث.</p>
         <p class="get__note">بعد التجربة اختر الاشتراك المناسب: شهري، أو كل 3 أو 6 شهور، أو سنوي، أو مدى الحياة، مع تحديثات ودعم فني مستمرين.</p>
-        <a class="btn btn--lg" href="https://github.com/aa-systems346/AA-clinic/releases/download/v1.2.3/AA.Clinic.Setup.1.2.3.exe" data-link="setup" download>
+        <a class="btn btn--lg" href="https://github.com/aa-systems346/AA-clinic/releases/download/v1.2.4/AA.Clinic.Setup.1.2.4.exe" data-link="setup" download>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
-          تحميل الإصدار <span class="num" data-text="version">1.2.3</span></a>
+          تحميل الإصدار <span class="num" data-text="version">1.2.5</span></a>
         <div class="get__links">
           <a href="user-guide.html" data-link="guide">دليل الاستخدام</a>
           <a href="user-guide.html#network">ربط الأجهزة بالشبكة المحلية</a>
@@ -623,6 +794,11 @@ footer{border-top:1px solid var(--line);padding-block:2.2rem 2.6rem}
   </div>
 </section>
 </main>
+
+<dialog class="zoom" id="zoom" aria-label="صورة مكبرة">
+  <div class="zoom__bar"><p id="zoomCap"></p><button type="button" class="zoom__close" id="zoomClose" aria-label="إغلاق">✕</button></div>
+  <div class="zoom__body" id="zoomBody"><img id="zoomImg" alt=""></div>
+</dialog>
 
 <footer>
   <div class="wrap foot">
@@ -701,23 +877,51 @@ footer{border-top:1px solid var(--line);padding-block:2.2rem 2.6rem}
   window.addEventListener('pageshow',function(e){if(e.persisted)checkFresh(false)});
 
   /* ---------- لقطات البرنامج ---------- */
-  var tabs=$$('.tab'),imgs=$$('#shots img'),cap=$('#cap');
-  function pick(i,focus){
-    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
-    imgs.forEach(function(m,k){m.classList.toggle('on',k===i)});
-    $('#shots').setAttribute('aria-labelledby',tabs[i].id);
-    cap.textContent=tabs[i].dataset.cap;
-  }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){pick(i)});
-    t.addEventListener('keydown',function(e){
-      var n=tabs.length,k=e.key,j=-1;
-      if(k==='ArrowDown'||k==='ArrowLeft')j=(i+1)%n;      // في الاتجاه من اليمين لليسار السهم الأيسر هو التالي
-      else if(k==='ArrowUp'||k==='ArrowRight')j=(i-1+n)%n;
-      if(j>=0){e.preventDefault();pick(j,true)}
+  $$('.show').forEach(function(show){
+    var tabs=$$('.tab',show),imgs=$$('.shots img',show),cap=$('.cap',show),box=$('.shots',show);
+    function pick(i,focus){
+      tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on);t.tabIndex=on?0:-1;if(on&&focus)t.focus()});
+      imgs.forEach(function(m,k){m.classList.toggle('on',k===i)});
+      box.setAttribute('aria-labelledby',tabs[i].id);
+      cap.textContent=tabs[i].dataset.cap;
+    }
+    tabs.forEach(function(t,i){
+      t.addEventListener('click',function(){pick(i)});
+      t.addEventListener('keydown',function(e){
+        var n=tabs.length,k=e.key,j=-1;
+        if(k==='ArrowDown'||k==='ArrowLeft')j=(i+1)%n;      // في الاتجاه من اليمين لليسار السهم الأيسر هو التالي
+        else if(k==='ArrowUp'||k==='ArrowRight')j=(i-1+n)%n;
+        if(j>=0){e.preventDefault();pick(j,true)}
+      });
+    });
+    pick(0);
+  });
+  $$('.seg button').forEach(function(b){
+    b.addEventListener('click',function(){
+      $$('.seg button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+      $$('.show').forEach(function(w){w.hidden=w.id!=='show-'+b.dataset.group});
     });
   });
-  pick(0);
+
+  /* ---------- تكبير الصور ---------- */
+  var dlg=$('#zoom'),zImg=$('#zoomImg'),zCap=$('#zoomCap'),zBody=$('#zoomBody');
+  function openZoom(img){
+    if(!img||!dlg.showModal){if(img)window.open(img.currentSrc||img.src,'_blank');return}
+    zImg.src=img.currentSrc||img.src;zImg.alt=img.alt;zCap.textContent=img.alt;
+    dlg.classList.remove('is-big');dlg.classList.toggle('is-paper',img.classList.contains('paper'));
+    root.classList.add('zoomed');dlg.showModal();zBody.scrollTop=0;zBody.scrollLeft=0;
+  }
+  $$('img[data-zoom]').forEach(function(m){m.addEventListener('click',function(){openZoom(m)})});
+  $$('[data-open-zoom]').forEach(function(b){
+    b.addEventListener('click',function(e){
+      if(e.target.tagName==='IMG')return;              // الصورة نفسها تفتح بمستمعها
+      openZoom($('img.on',b.parentNode)||$('img',b));
+    });
+  });
+  zImg.addEventListener('click',function(){dlg.classList.toggle('is-big')});
+  $('#zoomClose').addEventListener('click',function(){dlg.close()});
+  zBody.addEventListener('click',function(e){if(e.target===zBody)dlg.close()});
+  dlg.addEventListener('close',function(){root.classList.remove('zoomed');zImg.removeAttribute('src')});
 
   /* ---------- شريط علوي + ظهور هادئ ---------- */
   var top=$('#top');
